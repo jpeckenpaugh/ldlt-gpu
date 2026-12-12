@@ -1,16 +1,18 @@
 # GPU publication contract
 
-Status: active publication contract for the `ldlt-gpu` monorepo. Local-only
-publication preparation unless a release owner explicitly authorizes a push or
-crates.io upload.
+Status: active publication contract for the public `ldlt-gpu` monorepo.
+Repository pushes are complete; crates.io upload remains gated on an explicit
+release-owner decision.
 
 ## Policy
 
-- Local git commits only in this pass. Do not push to a remote.
-- No crates.io publication in this pass. Every package gate uses
-  `cargo publish --dry-run` or a local-registry dry-run.
 - The `ldlt-gpu` monorepo is the canonical source of truth for the app and the
-  reusable crates.
+  reusable crates. The temporary `ldlt-gpu-protocol`, `ldlt-gles`, and
+  `ldlt-gpu-device` repos are archived.
+- No crates.io publication has happened. Every package gate uses
+  `cargo publish --dry-run` or a local-registry dry-run.
+- Actual crates.io upload, release tags, and GitHub releases require explicit
+  release-owner approval.
 - Preserve deterministic behavior and the pinned native GPU frame hash
   `0x09bf7db223e17525`.
 
@@ -75,10 +77,18 @@ with source replacement. The registry is intentionally not committed. Once both
 dependencies are public, the path dependencies still work locally and the
 registry bootstrap can be removed.
 
+## Current dry-run evidence
+
+```text
+ldlt-gpu-protocol 0.1.0  cargo publish --dry-run  PASS  (upload aborted)
+ldlt-gles         0.1.0  cargo publish --dry-run  PASS  (upload aborted)
+ldlt-gpu-device   0.1.0  local-registry dry-run   PASS  (upload aborted)
+```
+
 ## Deferred
 
-- crates.io publication
-- remote git push, tags and releases
+- actual crates.io publication
+- release tags and GitHub releases
 - GitHub Pages/custom-domain deployment (not part of this repository)
 - B28d browser appliance
 - compute/GLSL panel cards beyond the fixed Profile v0.1 exposure
