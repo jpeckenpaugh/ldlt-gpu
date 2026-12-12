@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lodolite GPU — Quickstart Guide</title>
+<!-- Print template. Run sh web/quickstart.sh to render the PDF.
+     {{...}} placeholders are resolved from web/manifest.json. -->
+<style>
+  /* Self-contained print source. No external fonts, scripts or images.
+     Regenerate with: sh web/quickstart.sh */
+  @page { size: Letter; margin: 0; }
+
+  :root {
+    --ink: #1c1c1e;
+    --ink-2: #48484a;
+    --muted: #6e6e73;
+    --hair: #e2e2e7;
+    --hair-2: #d1d1d6;
+    --accent: #0a84ff;
+    --green: #147a35;
+    --green-bg: #e7f6ea;
+    --paper: #ffffff;
+    --wash: #f4f4f7;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+
+  body {
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    position: relative;
+    width: 8.5in;
+    height: 11in;
+    padding: 0.44in 0.55in 0.46in;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: var(--paper);
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  @media screen {
+    body { background: #d9d9de; padding: 24px 0; }
+    .page {
+      margin: 0 auto 24px;
+      box-shadow: 0 10px 34px rgba(0, 0, 0, .18);
+    }
+  }
+
+  /* ── Running header / footer ─────────────────────────────────────────── */
+
+  .runhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 6pt;
+    border-bottom: 0.7pt solid var(--hair-2);
+    margin-bottom: 16pt;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 6pt;
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .brand .gem {
+    display: inline-block;
+    width: 9pt;
+    height: 9pt;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+  .runhead .kicker {
+    font-size: 8pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .runfoot {
+    position: absolute;
+    left: 0.55in;
+    right: 0.55in;
+    bottom: 0.3in;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 5pt;
+    border-top: 0.7pt solid var(--hair);
+    font-size: 7.8pt;
+    color: var(--muted);
+  }
+  .runfoot .mono { font-size: 7.4pt; }
+
+  /* ── Type ────────────────────────────────────────────────────────────── */
+
+  h1 {
+    font-size: 25pt;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 0 0 5pt;
+    font-weight: 700;
+  }
+  h1 .sub {
+    display: block;
+    font-size: 11.5pt;
+    line-height: 1.3;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4pt;
+  }
+  h2 {
+    font-size: 8.4pt;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0 0 5pt;
+    font-weight: 700;
+  }
+  p { margin: 0 0 7pt; }
+  .lead { font-size: 10.4pt; color: var(--ink-2); margin-bottom: 12pt; }
+  .small { font-size: 8.6pt; line-height: 1.4; color: var(--muted); }
+  .mono { font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+  .nowrap { white-space: nowrap; }
+
+  ul, ol { margin: 0 0 8pt; padding-left: 13pt; }
+  li { margin: 0 0 4pt; }
+  ol.steps { padding-left: 15pt; }
+  ol.steps li { margin-bottom: 5.5pt; }
+  ol.steps b { font-weight: 600; }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ── Reusable blocks ─────────────────────────────────────────────────── */
+
+  .cols { display: flex; gap: 22pt; align-items: flex-start; }
+  .col { min-width: 0; }
+
+  .figure { margin: 0; }
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0.7pt solid var(--hair-2);
+    border-radius: 5pt;
+    background: var(--wash);
+  }
+  .figure figcaption {
+    font-size: 7.9pt;
+    line-height: 1.35;
+    color: var(--muted);
+    margin-top: 4pt;
+  }
+
+  .card {
+    border: 0.7pt solid var(--hair-2);
+    border-radius: 6pt;
+    overflow: hidden;
+  }
+  .card + .card { margin-top: 10pt; }
+
+  table.facts {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    line-height: 1.32;
+  }
+  table.facts th, table.facts td {
+    text-align: left;
+    vertical-align: top;
+    padding: 3.6pt 6pt;
+    border-bottom: 0.6pt solid var(--hair);
+  }
+  table.facts tr:last-child th,
+  table.facts tr:last-child td { border-bottom: 0; }
+  table.facts th {
+    width: 31%;
+    font-weight: 500;
+    color: var(--muted);
+    background: #fafafc;
+  }
+  table.facts td { font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 7.9pt; }
+  table.facts td.wrap { word-break: break-all; }
+
+  .pill {
+    display: inline-block;
+    padding: 1pt 6pt;
+    border-radius: 20pt;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .note {
+    border-left: 2.2pt solid var(--accent);
+    background: #f5f9ff;
+    padding: 6pt 8pt;
+    font-size: 8.8pt;
+    line-height: 1.4;
+    color: var(--ink-2);
+    border-radius: 0 4pt 4pt 0;
+  }
+
+  /* ── Page 1 ──────────────────────────────────────────────────────────── */
+
+  .cover-title { margin-bottom: 10pt; }
+  .cover-title .url {
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.6pt;
+    color: var(--accent);
+  }
+  .cover-body p { font-size: 10.3pt; line-height: 1.46; }
+  .cover-grid { margin-top: 14pt; }
+  .build-facts { margin-top: 13pt; }
+
+  .steps-band {
+    display: flex;
+    gap: 14pt;
+    margin-top: 22pt;
+    padding-top: 10pt;
+    border-top: 1.4pt solid var(--ink);
+  }
+  .steps-band > div { flex: 1; }
+  .steps-band .n {
+    display: inline-block;
+    width: 14pt;
+    height: 14pt;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    text-align: center;
+    line-height: 14pt;
+    margin-bottom: 4pt;
+  }
+  .steps-band b { display: block; font-size: 9.4pt; margin-bottom: 1pt; }
+  .steps-band span { display: block; font-size: 8pt; line-height: 1.36; color: var(--muted); }
+
+  /* ── Page 2 ──────────────────────────────────────────────────────────── */
+
+  .device-shot { width: 3.35in; flex: none; }
+  .device-copy { width: 3.8in; }
+  .state-band {
+    margin-top: 16pt;
+    padding-top: 8pt;
+    border-top: 0.7pt solid var(--hair);
+  }
+  .state-band .states {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin: 3pt 0 6pt;
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.1pt;
+  }
+  .state-band .states span {
+    border: 0.6pt solid var(--hair-2);
+    border-radius: 4pt;
+    padding: 2pt 5pt;
+    background: var(--wash);
+    color: var(--ink-2);
+  }
+  .state-band .states span.hot { background: #eaf4ff; border-color: #b9d9ff; color: #0058b0; }
+  .state-band .states i { color: var(--muted); font-style: normal; }
+  .state-band p { margin: 0; }
+  .device-copy h2 { margin-top: 0; }
+  .device-copy h2 + p, .device-copy h2 + ol { margin-top: 0; }
+  .device-copy h2:not(:first-child) { margin-top: 12pt; }
+  .device-copy table.facts { font-size: 8pt; }
+  .device-copy table.facts td { font-size: 7.2pt; }
+
+  /* ── Page 3 ──────────────────────────────────────────────────────────── */
+
+  .p3-top { margin-top: 9pt; }
+  .p3-lead { width: 3.05in; flex: none; }
+  .p3-copy { width: 4.05in; }
+  .p3-copy h2 { margin-top: 0; }
+  .p3-copy h2:not(:first-child) { margin-top: 10pt; }
+  .p3-copy p { margin-bottom: 6pt; }
+  ul.tight { margin: 0 0 6pt; padding-left: 13pt; }
+  ul.tight li { margin-bottom: 3pt; }
+  .p3-bottom {
+    display: flex;
+    gap: 22pt;
+    align-items: flex-start;
+    margin-top: 6pt;
+    padding-top: 6pt;
+    border-top: 0.7pt solid var(--hair);
+  }
+  .p3-sheet { width: 2.15in; flex: none; }
+  .p3-secondary { width: 4.3in; }
+  .p3-secondary h2 { margin-top: 0; }
+  .p3-secondary h2:not(:first-child) { margin-top: 9pt; }
+  .p3-secondary p { margin-bottom: 5pt; }
+  .evidence-shot { margin-top: 7pt; }
+
+  /* ── Page 4 ──────────────────────────────────────────────────────────── */
+
+  .p4-col { width: 3.55in; }
+  .p4-col h2:not(:first-child) { margin-top: 12pt; }
+  .trouble { border-collapse: collapse; width: 100%; font-size: 8.2pt; }
+  .trouble th, .trouble td {
+    text-align: left;
+    vertical-align: top;
+    padding: 4pt 0;
+    border-bottom: 0.6pt solid var(--hair);
+  }
+  .trouble tr:last-child th, .trouble tr:last-child td { border-bottom: 0; }
+  .trouble th {
+    width: 33%;
+    padding-right: 8pt;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .trouble td { color: var(--muted); line-height: 1.36; }
+  .contract {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin: 6pt 0 9pt;
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 6.9pt;
+  }
+  .contract span {
+    border: 0.6pt solid var(--hair-2);
+    border-radius: 4pt;
+    padding: 2.5pt 4pt;
+    background: var(--wash);
+    color: var(--ink-2);
+  }
+  .contract i { color: var(--muted); font-style: normal; }
+  .phone-strip { margin-top: 7pt; }
+  .phone-strip img {
+    width: 3.3in;
+    border: 0.7pt solid var(--hair-2);
+    border-radius: 4pt;
+    display: block;
+  }
+  .spin-registry {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.7pt;
+    line-height: 1.3;
+  }
+  .spin-registry th, .spin-registry td {
+    text-align: left;
+    vertical-align: top;
+    padding: 3.1pt 0;
+    border-bottom: 0.6pt solid var(--hair);
+  }
+  .spin-registry tr:last-child th,
+  .spin-registry tr:last-child td { border-bottom: 0; }
+  .spin-registry th { font-weight: 600; padding-right: 7pt; }
+  .spin-registry td.tris { color: var(--muted); white-space: nowrap; padding-right: 7pt; }
+  .spin-registry td.seq {
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 6.9pt;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ PAGE 1 ══════════════════════════════ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gem"></span>Lodolite GPU</div>
+    <div class="kicker">Quickstart Guide</div>
+  </div>
+
+  <div class="cover-title">
+    <h1>Lodolite GPU
+      <span class="sub">A deterministic virtual GPU that boots and verifies itself in your browser.</span>
+    </h1>
+  </div>
+
+  <div class="cols cover-grid">
+    <div class="col cover-body" style="width:3.55in">
+      <p><b>Lodolite GPU is a virtual GPU appliance served as a static web page.</b>
+      A small JavaScript hypervisor fetches a build manifest, instantiates a
+      committed WebAssembly device, checks the ABI and exports, then renders a
+      pinned reference frame before it reveals the control panel. The same wasm
+      module renders every test and reports the hashes, counters and simulated
+      cycles you see on screen — there is no mock data and no build step at
+      request time.</p>
+
+      <p>Open the page and the device boots in a few seconds. No install, no
+      account and no network requests after the page loads. Run a 3D model spin,
+      a reference frame, Checkers parity or the snapshot resume drill, compare
+      hashes with the manifest fixtures, and read the instruments.</p>
+
+      <p class="url">ldlt-gpu static panel · serve the checkout root</p>
+
+      <div class="build-facts">
+        <h2>This build</h2>
+        <div class="card">
+          <table class="facts">
+            <tr><th>Build</th><td>{{BUILD_ID}}</td></tr>
+            <tr><th>UI / hypervisor</th><td>{{BUILD_UI_VERSION}}</td></tr>
+            <tr><th>ABI</th><td>v{{BUILD_ABI_VERSION}} · {{BUILD_ABI_TRANSPORT}}</td></tr>
+            <tr><th>Renderer</th><td>{{BUILD_RENDERER}}</td></tr>
+            <tr><th>Wasm SHA-256</th><td class="wrap">{{BUILD_WASM_SHA256}}</td></tr>
+            <tr><th>Wasm size</th><td>{{BUILD_WASM_BYTES}} bytes</td></tr>
+            <tr><th>Built</th><td>{{BUILD_BUILT_AT}}</td></tr>
+            <tr><th>Limits</th><td>{{BUILD_LIMITS}}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="width:3.4in">
+      <figure class="figure">
+        <img src="screenshots/crop-device-hero.png" alt="Lodolite GPU Device panel: status pill, title, build, ABI, renderer, wasm hash, health and limits.">
+        <figcaption>The Device screen after boot: status, provenance and health
+        are filled from the manifest and the running wasm instance.</figcaption>
+      </figure>
+      <div class="note" style="margin-top:10pt">
+        <b>Read this first.</b> The four boot checks on page 2 are the contract.
+        If the reference hash does not match, the panel refuses to open.
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-band">
+    <div>
+      <span class="n">1</span>
+      <b>Boot</b>
+      <span>Open the URL. The hypervisor fetches the manifest, instantiates
+      wasm, checks the ABI and renders the reference frame automatically.</span>
+    </div>
+    <div>
+      <span class="n">2</span>
+      <b>Run and verify</b>
+      <span>Run 3D Workloads, Reference frame, Checkers parity, Profile v0.1 or Snapshot &amp;
+      resume. A green PASS or N/N frames match means the observed hash equals
+      the pinned manifest fixture.</span>
+    </div>
+    <div>
+      <span class="n">3</span>
+      <b>Read the instruments</b>
+      <span>Overdraw, traffic, velocity and parity settle from real counters;
+      About carries the provenance pins.</span>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <span>Lodolite GPU · Quickstart Guide</span>
+    <span>Page 1 of 4</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PAGE 2 ══════════════════════════════ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gem"></span>Lodolite GPU</div>
+    <div class="kicker">Boot and Device</div>
+  </div>
+
+  <h1>Boot and Device<span class="sub">Four checks run before the panel opens. Every value on the Device screen comes from that boot.</span></h1>
+
+  <div class="cols" style="margin-top:12pt">
+    <figure class="figure device-shot">
+      <img src="screenshots/crop-device-panel.png" alt="Device screen showing the ready pill, build facts, health, limits and primary actions.">
+      <figcaption>Device screen: status pill, build/version, health, limits,
+      actions and source links. On a phone the panel becomes a single scrolling
+      column under a top segmented control, with a bottom flight strip.</figcaption>
+    </figure>
+
+    <div class="col device-copy">
+      <h2>The four boot checks</h2>
+      <ol class="steps">
+        <li><b>Fetch manifest.</b> <span class="mono">web/manifest.json</span> must
+        parse and declare <span class="mono">lodolite.gpu.harness/1</span>.</li>
+        <li><b>Instantiate wasm.</b> <span class="mono">web/ldlt_gpu_web.wasm</span>
+        is fetched, hashed with SHA-256 in the browser, and instantiated.</li>
+        <li><b>Verify ABI and exports.</b> <span class="mono">gpu_abi_version()</span>
+        must equal <span class="mono">abi.version</span>, and all 19 required
+        exports plus memory must exist.</li>
+        <li><b>Reference frame hash.</b> <span class="mono">gpu_run_reference()</span>
+        must produce <span class="mono">0x09bf7db223e17525</span>.</li>
+      </ol>
+      <p class="small">All four passing replaces the boot stage with the Device
+      panel. Any failure shows the recovery panel instead (page 4).</p>
+
+      <h2>Health and provenance</h2>
+      <div class="card">
+        <table class="facts">
+          <tr><th>Build</th><td>{{BUILD_ID}}</td></tr>
+          <tr><th>UI / hypervisor</th><td>{{BUILD_UI_VERSION}}</td></tr>
+          <tr><th>ABI</th><td>v{{BUILD_ABI_VERSION}} · {{BUILD_ABI_TRANSPORT}}</td></tr>
+          <tr><th>Renderer</th><td>{{BUILD_RENDERER}}</td></tr>
+          <tr><th>Wasm SHA-256</th><td class="wrap">{{BUILD_WASM_SHA256}}</td></tr>
+          <tr><th>Built</th><td>{{BUILD_BUILT_AT}}</td></tr>
+          <tr><th>Health</th><td><span class="pill">Healthy · no faults</span></td></tr>
+          <tr><th>Limits</th><td>{{BUILD_LIMITS}}</td></tr>
+        </table>
+      </div>
+
+      <h2>Actions</h2>
+      <p class="small"><b>Choose a workload</b> opens the Tests workbench on 3D
+      Workloads. <b>Run reference frame</b> repeats the boot hash check.
+      <b>Run Checkers parity</b> renders the instanced board for three frames.
+      <b>Open Quickstart</b> jumps to the embedded PDF. The source links open the
+      GPU, NPU and appliance repositories.</p>
+    </div>
+  </div>
+
+  <div class="state-band">
+    <h2>Hypervisor state machine</h2>
+    <div class="states">
+      <span>cold</span><i>→</i><span>booting</span><i>→</i><span>verifying</span><i>→</i>
+      <span class="hot">ready</span><i>→</i><span>running</span><i>→</i><span>done</span>
+    </div>
+    <p class="small">A failed check leaves the machine in <b>error</b> and opens
+    the recovery panel with the failing check, expected/observed values, an
+    error code and copyable diagnostics. <b>Health</b> is a bitmask from
+    <span class="mono">gpu_health()</span>; zero reads as
+    <span class="pill">Healthy · no faults</span>. <b>Limits</b> come from the
+    manifest, not from the browser window, so rendering stays deterministic.</p>
+  </div>
+
+  <div class="runfoot">
+    <span>Lodolite GPU · Quickstart Guide</span>
+    <span>Page 2 of 4</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PAGE 3 ══════════════════════════════ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gem"></span>Lodolite GPU</div>
+    <div class="kicker">3D Workloads + tests</div>
+  </div>
+
+  <h1>3D Workloads + tests<span class="sub">Five workload tabs lead Tests. 3D Workloads holds four deterministic 50-frame spins with transparent alpha; Reference, Checkers, Profile v0.1 and Snapshot stay one tab away.</span></h1>
+
+  <div class="cols p3-top">
+    <figure class="figure p3-lead">
+      <img src="screenshots/crop-model-spin.png" alt="Tests workbench: 3D Workloads, Reference, Checkers, Profile v0.1 and Snapshot tabs above a focused 3D Workloads card with Human-in-the-Loop selected, a live GPU frame, Play and Verify 50 controls, a frame scrubber, Golden PNG toggle, a 50/50 verdict and the closed View evidence control.">
+      <figcaption>Tests is a focused workbench: the tab row selects one workload,
+      and its model picker, frame, primary action and verdict stay together.
+      Human-in-the-Loop is selected at frame 10 of 49, Verify 50 reports
+      <b>50/50 frames match</b>, and evidence stays closed behind
+      <b>View evidence</b>.</figcaption>
+    </figure>
+
+    <div class="col p3-copy">
+      <h2>One workbench, five fixed workloads</h2>
+      <p>The five tabs select one workload at a time. Each 3D model is a compact,
+      decimated mesh with baked face colours. The selected card renders the
+      320×320 frame live on the wasm GPU; it never replays the golden PNGs.
+      Spins render on a <b>transparent <span class="mono">(0,0,0,0)</span>
+      background</b>: model pixels are alpha 255, background pixels alpha 0, so
+      a frame composites over any page. The checkerboard behind the canvas and
+      in the contact sheet is a viewer aid, not part of the render.</p>
+      <ul class="tight">
+        <li><b>Model selector</b> — Lodolite gem, NPU board,
+        Human-in-the-Loop or Digital Buddha. Switching resets the loop to
+        frame 0, loads that model’s fixture and clears the prior verdict.</li>
+        <li><b>Play / Pause</b> — loops the 50 frames at 10 fps in the card.</li>
+        <li><b>Verify 50</b> — renders the full loop and compares every raw-RGBA
+        SHA-256 with the selected fixture; the verdict reads
+        <b>N/N frames match</b> only when all 50 agree.</li>
+        <li><b>Scrubber and Golden PNG</b> — step through frames 0–49 without
+        changing the result, or show the pinned frame beside the live one.</li>
+        <li><b>View evidence</b> — appears after a run. Expected and observed
+        hashes, host wall time, counters and provenance stay hidden until it
+        opens.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="p3-bottom">
+    <figure class="figure p3-sheet">
+      <img src="screenshots/crop-model-contact-sheet.png" alt="2 by 2 contact sheet of the four RGBA golden frame sets — Lodolite gem, NPU board, Human-in-the-Loop and Digital Buddha — composited over a light checkerboard matte.">
+      <figcaption>Frame 0 of each 50-frame set, composited over a viewer
+      checkerboard. The matte is not part of the render.</figcaption>
+    </figure>
+
+    <div class="col p3-secondary">
+      <h2>How a spin verifies</h2>
+      <p>The card calls <span class="mono">gpu_run_spin(model, frame)</span> for
+      every frame. The wasm device matches the native golden run. Verification
+      refuses to narrow: manifest, fixture and device must all declare 50
+      frames, and the sequence pins must agree. Boot still pins <b>Reference</b>
+      (128×128, FNV-1a 64) and <b>Checkers parity</b> (three 1280×720 SHA-256
+      frames) in their own tabs. <b>Profile v0.1</b> runs one selected fixed
+      workload at a time — Graphics, GLSL, Compute · Sobel or Compute ·
+      TileDiff — and compares its exact SHA-256. Compute is labelled
+      <b>WASM CPU compute</b>; it is deterministic wasm CPU work, not WebGPU.
+      <b>Snapshot</b> stores a Checkers session at tick 20, resumes it, and
+      compares both tick-40 continuations with the pinned hash.</p>
+
+      <figure class="figure evidence-shot">
+        <img style="width:3.5in" src="screenshots/crop-model-evidence.png" alt="Open Evidence and provenance disclosure showing Hide evidence, the expected SHA-256, the observed 50/50 frames match, host wall time, and draws, instances, vertices, cycles and fragments counters.">
+        <figcaption>Evidence is on demand: <b>View evidence</b> becomes
+        <b>Hide evidence</b> and reveals hashes, host wall time and counters.
+        The facts stay live while hidden, so they are current when opened.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <span>Lodolite GPU · Quickstart Guide</span>
+    <span>Page 3 of 4</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PAGE 4 ══════════════════════════════ -->
+<section class="page">
+  <div class="runhead">
+    <div class="brand"><span class="gem"></span>Lodolite GPU</div>
+    <div class="kicker">Configure, verify, explore</div>
+  </div>
+
+  <h1>Configure, verify, explore<span class="sub">What the controls do, how to recover, and what the hypervisor/device split means.</span></h1>
+
+  <div class="cols" style="margin-top:9pt">
+    <div class="col p4-col">
+      <h2>Configure</h2>
+      <ul class="tight">
+        <li><b>Preview scale</b> — 2×, 3× or 4× test-card image size. Display
+        only; hashes and counters do not change.</li>
+        <li><b>Show instruments</b> — hides the desktop rail or mobile flight
+        strip without stopping a run.</li>
+        <li><b>Run all</b> — runs 3D Workloads, Reference, Checkers, Profile v0.1
+        and Snapshot sequentially in one device session.</li>
+      </ul>
+
+      <h2>Verify and explore</h2>
+      <ul class="tight">
+        <li><b>Quickstart</b> embeds this PDF, offers a download link, and keeps
+        the four verdict explanations behind an <b>(i) How to read a result</b>
+        control.</li>
+        <li><b>About</b> lists UI, hypervisor, ABI, renderer, wasm SHA-256,
+        toolchain and source links.</li>
+        <li>Every run is local. No telemetry and no external requests after the
+        page loads.</li>
+      </ul>
+
+      <h2>3D model registry</h2>
+      <table class="spin-registry">
+        <tr><th>Lodolite gem</th><td class="tris">370 tris</td><td class="seq">{{SEQ_GEM}}</td></tr>
+        <tr><th>NPU board</th><td class="tris">786 tris</td><td class="seq">{{SEQ_NPU}}</td></tr>
+        <tr><th>Human-in-the-Loop</th><td class="tris">1,200 tris</td><td class="seq">{{SEQ_HUMAN}}</td></tr>
+        <tr><th>Digital Buddha</th><td class="tris">1,996 tris</td><td class="seq">{{SEQ_BUDDHA}}</td></tr>
+      </table>
+      <p class="small" style="margin-top:5pt; margin-bottom:0">Sequence pins are
+      shortened here; the manifest carries the full SHA-256. <b>3D Workloads is
+      top of Tests</b>; each model verifies its own 50-frame loop independently.</p>
+
+      <h2>On a phone</h2>
+      <p class="small" style="margin-bottom:0">The rail becomes a top segmented
+      control and the layout collapses to one column, with a bottom flight strip
+      that summarises overdraw, traffic, parity and host time.</p>
+      <div class="phone-strip">
+        <img src="screenshots/crop-flight-bar.png" alt="Mobile flight strip: Overdraw, traffic, parity PASS and host time from the 3D run.">
+      </div>
+
+      <figure class="figure" style="margin-top:10pt">
+        <img style="width:2.8in" src="screenshots/crop-quickstart-info.png" alt="Quickstart Reading a result heading with the (i) How to read a result button and its open dialog listing Not run, Running, Verified and Failed explanations.">
+        <figcaption><b>How to read a result.</b> Activating the labelled <b>(i)</b>
+        control opens the four verdict explanations; nothing is laid out while
+        it is closed. On a phone it opens as a bottom sheet.</figcaption>
+      </figure>
+    </div>
+
+    <div class="col p4-col">
+      <h2>Troubleshooting</h2>
+      <table class="trouble">
+        <tr><th>Device did not start</th>
+          <td>The recovery panel names the failing check, expected vs observed,
+          an error code, <b>Copy diagnostics</b> and expandable raw detail.
+          Reload after fixing the cause.</td></tr>
+        <tr><th>Hash mismatch</th>
+          <td>Observed ≠ manifest fixture. Re-run once to rule out a stale
+          fetch, then compare the two values. Rebuild with
+          <span class="mono">web/build.sh</span> and confirm the manifest pins
+          the new wasm SHA-256.</td></tr>
+        <tr><th>Missing wasm (404)</th>
+          <td>Boot stops at <span class="mono">WASM_HTTP_404</span>; the artifact
+          was not deployed. Build it, commit
+          <span class="mono">web/ldlt_gpu_web.wasm</span>, and keep the
+          manifest hash in step.</td></tr>
+        <tr><th>PDF unavailable</th>
+          <td>The Quickstart tab falls back to a notice and disables the
+          download. Regenerate with <span class="mono">sh web/quickstart.sh</span>.</td></tr>
+      </table>
+
+      <h2 style="margin-top:12pt">JS hypervisor ↔ wasm contract</h2>
+      <p class="small" style="margin-bottom:0">The JavaScript hypervisor owns the
+      manifest, ABI validation, UI and host-side timing. The wasm module owns
+      deterministic GPU state and exposes a small raw C contract — frame,
+      hash and stats pointers — with no wasm-bindgen and no allocator crossing
+      the boundary.</p>
+      <div class="contract">
+        <span>manifest</span><i>→</i><span>hypervisor</span><i>→</i><span>wasm device</span><i>→</i><span>frame / hash / stats</span><i>→</i><span>UI</span>
+      </div>
+      <p class="small"><b>Virtual cycles vs host wall time.</b> The device reports
+      simulated cycles from its own execution. The host measures wall time with
+      <span class="mono">performance.now()</span> only in JavaScript. The two are
+      deliberately separate: Velocity’s arc uses host time against the 16.7 ms
+      budget, while the cycle count is a deterministic device property.</p>
+
+      <div class="note">
+        <b>Next steps.</b> Run 3D Workloads, then Reference, Checkers,
+        Profile v0.1 and Snapshot, then open About and read the wasm SHA-256. A fresh clone that
+        reports the same hashes is running the same device.
+      </div>
+
+      <h2 style="margin-top:11pt">Source</h2>
+      <p class="small" style="margin-bottom:0">
+        GPU <span class="mono">github.com/jpeckenpaugh/ldlt-gpu</span><br>
+        NPU <span class="mono">github.com/jpeckenpaugh/lodolite-livive-net</span><br>
+        Appliance <span class="mono">github.com/jpeckenpaugh/arm-rs-livive-net</span><br>
+        <span class="mono">sh web/build.sh --check</span> reproduces the pins;
+        <span class="mono">sh web/quickstart.sh</span> regenerates this guide.
+      </p>
+    </div>
+  </div>
+
+  <div class="runfoot">
+    <span>Lodolite GPU · Quickstart Guide</span>
+    <span>Page 4 of 4</span>
+  </div>
+</section>
+
+</body>
+</html>

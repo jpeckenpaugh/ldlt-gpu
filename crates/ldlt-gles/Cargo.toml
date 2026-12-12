@@ -1,0 +1,33 @@
+[package]
+name = "ldlt-gles"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+authors = ["Jarad Peckenpaugh"]
+license = "MIT"
+description = "Deterministic software OpenGL ES 3.0-style 2D capability profile for Lodolite workloads (no_std, zero production dependencies)"
+repository = "https://github.com/jpeckenpaugh/ldlt-gpu"
+documentation = "https://docs.rs/ldlt-gles"
+readme = "README.md"
+keywords = ["gles", "graphics", "no-std", "wasm", "software-renderer"]
+categories = ["graphics", "no-std", "wasm"]
+include = [
+    "src/**/*",
+    "tests/**/*",
+    "examples/**/*",
+    "fixtures/**/*",
+    "docs/**/*",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "Makefile",
+]
+
+[lib]
+name = "ldlt_gles"
+path = "src/lib.rs"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+rustdoc-args = ["--cfg", "docsrs"]

@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+# The wasm bridge ships as a size-optimised cdylib; profiling a workspace
+# release build should stay lean and abort instead of unwinding.
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = false

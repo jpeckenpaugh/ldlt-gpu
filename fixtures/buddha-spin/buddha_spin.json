@@ -1,0 +1,717 @@
+{
+  "format": "LGSP",
+  "version": 1,
+  "source": {
+    "name": "Meshy_AI_Hypervisor_the_Digital_Buddha_sitting_20261209_texture.glb",
+    "sha256": "f923f54e29b3d8aa0165f70c9ccdbbf300068c2730379582c79b288ce32891b7",
+    "size_bytes": 165985240,
+    "mesh": {
+      "vertices": 2927068,
+      "triangles": 4747102,
+      "bounds": {
+        "min": [
+          -0.9543039798736572,
+          -0.9503290057182312,
+          -0.45813798904418945
+        ],
+        "max": [
+          0.9698020219802856,
+          0.9498760104179382,
+          0.4644089937210083
+        ]
+      }
+    }
+  },
+  "output": {
+    "bin": "buddha_spin.bin",
+    "sha256": "0626408ff676c6c0682c1ff0337f0f8cb7b044a7df64f0a9d4f04a2da5a729a2",
+    "size_bytes": 103832,
+    "vertices": 5988,
+    "indices": 5988,
+    "triangles": 1996,
+    "bounds": {
+      "min": [
+        -0.9143880605697632,
+        -0.9214910864830017,
+        -0.449710488319397
+      ],
+      "max": [
+        0.9396251440048218,
+        0.9355345368385315,
+        0.45288485288619995
+      ]
+    }
+  },
+  "reduction": {
+    "method": "welded quadric edge-collapse decimation",
+    "details": "exact-coincident vertices merged, then fast_simplification quadric decimation; welding closes 1,088,582 open-edge records so the organic figure, tree canopy and cable/root nest survive as one silhouette",
+    "target_triangles": 2000,
+    "aggressiveness": 5.0,
+    "duplicate_vertices_merged": 557811,
+    "welded_vertices": 2369257,
+    "output_triangles": 1996,
+    "tools": {
+      "python": "3.12.15",
+      "numpy": "2.5.5",
+      "trimesh": "5.2.2",
+      "scipy": "1.18.1",
+      "pillow": "13.0.0",
+      "fast_simplification": "0.2.0"
+    }
+  },
+  "color_bake": {
+    "base_color_texture": {
+      "embedded_jpeg": "2048x2048"
+    },
+    "source_sample": "bilinear base-colour sample at source-triangle UV centroid",
+    "face_assignment": "nearest source-triangle centroid in 3D",
+    "shading": "linear-light Lambert: c_linear * (ambient + diffuse * max(0, n\u00b7L)), then sRGB encode and quantise",
+    "light_direction": [
+      -0.33258003670190595,
+      0.617648639589254,
+      0.7126715072183699
+    ],
+    "ambient": 0.82,
+    "diffuse": 0.38,
+    "gamma": 2.2,
+    "palette_size": 48
+  },
+  "palette": [
+    [
+      25,
+      24,
+      29,
+      255
+    ],
+    [
+      55,
+      51,
+      84,
+      255
+    ],
+    [
+      61,
+      77,
+      118,
+      255
+    ],
+    [
+      65,
+      95,
+      115,
+      255
+    ],
+    [
+      74,
+      110,
+      131,
+      255
+    ],
+    [
+      90,
+      82,
+      155,
+      255
+    ],
+    [
+      94,
+      80,
+      114,
+      255
+    ],
+    [
+      94,
+      93,
+      146,
+      255
+    ],
+    [
+      98,
+      111,
+      156,
+      255
+    ],
+    [
+      103,
+      125,
+      164,
+      255
+    ],
+    [
+      104,
+      96,
+      136,
+      255
+    ],
+    [
+      104,
+      97,
+      162,
+      255
+    ],
+    [
+      112,
+      107,
+      149,
+      255
+    ],
+    [
+      112,
+      107,
+      172,
+      255
+    ],
+    [
+      112,
+      113,
+      177,
+      255
+    ],
+    [
+      117,
+      96,
+      127,
+      255
+    ],
+    [
+      119,
+      139,
+      180,
+      255
+    ],
+    [
+      121,
+      108,
+      130,
+      255
+    ],
+    [
+      121,
+      110,
+      172,
+      255
+    ],
+    [
+      124,
+      117,
+      177,
+      255
+    ],
+    [
+      126,
+      116,
+      133,
+      255
+    ],
+    [
+      127,
+      126,
+      174,
+      255
+    ],
+    [
+      133,
+      98,
+      87,
+      255
+    ],
+    [
+      137,
+      129,
+      177,
+      255
+    ],
+    [
+      137,
+      150,
+      196,
+      255
+    ],
+    [
+      140,
+      139,
+      180,
+      255
+    ],
+    [
+      142,
+      126,
+      133,
+      255
+    ],
+    [
+      143,
+      116,
+      115,
+      255
+    ],
+    [
+      144,
+      107,
+      95,
+      255
+    ],
+    [
+      149,
+      165,
+      211,
+      255
+    ],
+    [
+      153,
+      115,
+      105,
+      255
+    ],
+    [
+      153,
+      141,
+      176,
+      255
+    ],
+    [
+      157,
+      129,
+      131,
+      255
+    ],
+    [
+      159,
+      138,
+      144,
+      255
+    ],
+    [
+      161,
+      117,
+      104,
+      255
+    ],
+    [
+      161,
+      123,
+      112,
+      255
+    ],
+    [
+      161,
+      152,
+      194,
+      255
+    ],
+    [
+      167,
+      130,
+      123,
+      255
+    ],
+    [
+      173,
+      127,
+      113,
+      255
+    ],
+    [
+      175,
+      138,
+      131,
+      255
+    ],
+    [
+      178,
+      133,
+      121,
+      255
+    ],
+    [
+      179,
+      151,
+      152,
+      255
+    ],
+    [
+      184,
+      140,
+      126,
+      255
+    ],
+    [
+      184,
+      177,
+      204,
+      255
+    ],
+    [
+      191,
+      142,
+      127,
+      255
+    ],
+    [
+      195,
+      164,
+      166,
+      255
+    ],
+    [
+      198,
+      151,
+      138,
+      255
+    ],
+    [
+      205,
+      200,
+      222,
+      255
+    ]
+  ],
+  "frame": {
+    "width": 320,
+    "height": 320,
+    "background": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "camera": {
+    "projection": "orthographic",
+    "position": [
+      2.445369,
+      1.039558,
+      4.235503
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "ortho_height": 2.35,
+    "yaw_deg": 30.0,
+    "pitch_deg": 12.0,
+    "distance": 5.0,
+    "convention": "right-handed look-at; +X right, +Y up, +Z toward viewer at yaw=0"
+  },
+  "animation": {
+    "frames": 50,
+    "fps": 10,
+    "duration_seconds": 5.0,
+    "spin_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "angle_formula": "theta_i = 2*pi*i/50, i=0..49",
+    "rotation": "right-handed rotation about +Y before the camera view"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "angle_deg": 0.0,
+      "raw_sha256": "93c2d9b302f5ed3758985b27b838b0ef7a0c73b119c0b8f79b1b7c2de11202d1",
+      "png_sha256": "04be73e5ae30a1dccb73020899fc1086d24754ec146d5271ceef04a3166212f2"
+    },
+    {
+      "index": 1,
+      "angle_deg": 7.2,
+      "raw_sha256": "f0f5eb5c3c9262a243ea4d3b3ae2f7b296cb31db38cc44205982f83f76ef1188",
+      "png_sha256": "1cd90e85a596cf5effa395371fde98f59889b97d0bd73689d32e5d6406d2978b"
+    },
+    {
+      "index": 2,
+      "angle_deg": 14.4,
+      "raw_sha256": "39fbd42ea4afff98febee1875766ac63da32df5a67d421bf1bd199fc7c942858",
+      "png_sha256": "5e5e39c3b6adcdbd26847ca2557282eaf0f25f848f952d9238f612fd878ef1f3"
+    },
+    {
+      "index": 3,
+      "angle_deg": 21.6,
+      "raw_sha256": "ace6d1a04fc11b395159a1c0918d607bafae922ddec0560c955c6c8789fc4983",
+      "png_sha256": "436b187d142910f35bd8554c6b17e56456774a33d97768055562878b960266f8"
+    },
+    {
+      "index": 4,
+      "angle_deg": 28.8,
+      "raw_sha256": "4224f9fcf9864763f3bc358b58745ab3e68a2f0bf74bf1964fe755e7041dcee4",
+      "png_sha256": "232c1633bbd63dc57f60b4bc33cc388b2c282f076f2b35857e8b962bbdec1c1c"
+    },
+    {
+      "index": 5,
+      "angle_deg": 36.0,
+      "raw_sha256": "3e388e3b0251b5424f09b036fe22951fe3e05216d9cd2fcc28a4f1e4e1b85cda",
+      "png_sha256": "de21edf140a7efa7f66880d9362c2d9d3fd9154ae5f19c522475d5a0a3bd9f52"
+    },
+    {
+      "index": 6,
+      "angle_deg": 43.2,
+      "raw_sha256": "66fef0477e32870c6565ca51d53ad7fb3b8264a010e956235254a6ee7fedc218",
+      "png_sha256": "ef89778af27c10e8325c51ba9d3ec55ff58f402a99faa302dac2c0e0088a0226"
+    },
+    {
+      "index": 7,
+      "angle_deg": 50.4,
+      "raw_sha256": "d98de5d3cbdc418ad5ba608acd234c77fa7b3647cd436874c36ca853aee824fe",
+      "png_sha256": "86dace0904973f15fc5c305286a0c47230f82ea3c8b53a744210ff6f132fb6ef"
+    },
+    {
+      "index": 8,
+      "angle_deg": 57.6,
+      "raw_sha256": "6433b145e96816246c13d96f995886174324ee6cf35a97cedbf3e070e431a553",
+      "png_sha256": "9617684487264582d7339dddfa075a4e0bdb96b29b055435548903d28d376738"
+    },
+    {
+      "index": 9,
+      "angle_deg": 64.8,
+      "raw_sha256": "d7b73e3269193eaa168f567c3581c596d912df16a41c3824f0ba338716dc5a39",
+      "png_sha256": "560df314830fc72b335f571ac980b0f75a5ea5d3c1eebd800bf6c288496a724b"
+    },
+    {
+      "index": 10,
+      "angle_deg": 72.0,
+      "raw_sha256": "94323f3e755ceecae294ec100e1c32bd0ffc4237058c2be964a5f5303b8c5aae",
+      "png_sha256": "79056344d0b0d3515817c489ed1a51f726c05ece961a8b47f424346c3ee3fdfe"
+    },
+    {
+      "index": 11,
+      "angle_deg": 79.2,
+      "raw_sha256": "cee4057b4382d6b3e1b839865615bfafc3c3843cf86cf7933326bbb4ad1215dc",
+      "png_sha256": "da01a147f5ff5b8a5f88d30b088bcc94bed7fa008db6dddba2a5b6f67431f607"
+    },
+    {
+      "index": 12,
+      "angle_deg": 86.4,
+      "raw_sha256": "8e6954a805626de95d8af1390d05777caa8fbbe269f5ec3b63ff8e1ab97de4cb",
+      "png_sha256": "8944bed647489a347eb3f2da5a1ef8a5d59dedcea6aad0234cc70d700b1f5bf5"
+    },
+    {
+      "index": 13,
+      "angle_deg": 93.6,
+      "raw_sha256": "81f75a1783888ed5116896e8cc680a1fd92dcb8d39a40fa195667c68c45357f3",
+      "png_sha256": "57e1708521261888de33eb159186690e09abe688943a336ffd46a80d679fbb9d"
+    },
+    {
+      "index": 14,
+      "angle_deg": 100.8,
+      "raw_sha256": "66a2fadf7fe17d467237e77e3855c1a592c47ffe364ba6f8786031d434c570e1",
+      "png_sha256": "81dea24a758f02c82604f104e2c62e6029d408f0b6937cc78f72dc02b98efdf3"
+    },
+    {
+      "index": 15,
+      "angle_deg": 108.0,
+      "raw_sha256": "11f54f728fde30e074f44bf90549c75c9dcd1abf0e5a47d2218375e9d67ffa50",
+      "png_sha256": "9db614e7bd2072a8a5d8fc3ac8eb955fcb6850b41c8f5c2480090205367b1d46"
+    },
+    {
+      "index": 16,
+      "angle_deg": 115.2,
+      "raw_sha256": "fd5cff8bce0e8ee861c8f9c6c26e6c23002649ad6a4f759642ea8ad16baef728",
+      "png_sha256": "5396bb07a3d6b4ae00582936d866e622e077567fda0f00cffc430d75825fe06c"
+    },
+    {
+      "index": 17,
+      "angle_deg": 122.4,
+      "raw_sha256": "418840f7e739fa8b4415a7680939601aa2291fcbe1a7ad73c9ede95045953ed2",
+      "png_sha256": "4d3ddcabfda001d2197ce7ed9c968479c331bc160583a3ee208fce8e87624ea1"
+    },
+    {
+      "index": 18,
+      "angle_deg": 129.6,
+      "raw_sha256": "3224e22ee78346dfa60113f422421b9ffaadc5f9cdaf8c6bf00758191b3c4836",
+      "png_sha256": "f70ebdfcce2ebb6466e46c98ec3603ac592b170d2f1d32825154ac004c94041a"
+    },
+    {
+      "index": 19,
+      "angle_deg": 136.8,
+      "raw_sha256": "479e73aa4fb5a28c6904063378b6e9b41af701f0edbf3b4cb1bb32ab4229cb86",
+      "png_sha256": "c7e3bd72f68f76dfcdc998287cd776d322620cd8e7bb81aa5e242054f44fe744"
+    },
+    {
+      "index": 20,
+      "angle_deg": 144.0,
+      "raw_sha256": "1751dd291442e8379b8f5c99890b9e51361f25ef42b2a5f3a8447cfd344d70d2",
+      "png_sha256": "9804dc4c5aad9fdf62cbc091f1cf7b6bbbdf7cb4f952a885b982d60128728108"
+    },
+    {
+      "index": 21,
+      "angle_deg": 151.2,
+      "raw_sha256": "a83178069e4626bfaf51c61df3437fc7ed33dbba10c72244f17a6cd374db301b",
+      "png_sha256": "1cbe589fde0ab10b9f893d579d531e2bf309be36739c667dfb97e679ce9f2ab3"
+    },
+    {
+      "index": 22,
+      "angle_deg": 158.4,
+      "raw_sha256": "19c822f4088a7897f2ab1a30ef9a86424c3f0de0ab67ab490d7e5a050cc4be5c",
+      "png_sha256": "76883de8a4bde4590b489a4bf4d61080f0b8a7bc99425c849bb936223dbf8203"
+    },
+    {
+      "index": 23,
+      "angle_deg": 165.6,
+      "raw_sha256": "9ab477d6442f29acfe1381c5e0fc0430b855dafa45a57b7e7f73cf2e301df9ea",
+      "png_sha256": "f2187bdfb3681cc964f9cff9c94434cf50d220665491f82dbd778b1f6f458c69"
+    },
+    {
+      "index": 24,
+      "angle_deg": 172.8,
+      "raw_sha256": "676742cd5b0ad9da50bc49a5030983b8ceb437c34595eaa00b7ddc2769d63c4c",
+      "png_sha256": "944dadc017e69a8e1d4ff593c9b608b40139ef4c6fb22bd71bcf63342ad19575"
+    },
+    {
+      "index": 25,
+      "angle_deg": 180.0,
+      "raw_sha256": "15061f81a8f9c004a55e1562728e9cdd420fb6c24a5d2ad1de94cf7dc3e65720",
+      "png_sha256": "6a78479205958c2d1758305c02f8827c1a216e8bc44956a3a8f94cb9bc8db65d"
+    },
+    {
+      "index": 26,
+      "angle_deg": 187.2,
+      "raw_sha256": "2e8181555d45107c562a2814607ff372eb41d86b092e41e1f2680d3cc2f63f8f",
+      "png_sha256": "7b15ddf2b78f250e10a72772049c00a7eb258dbcded9646bc6bb74eb1e135419"
+    },
+    {
+      "index": 27,
+      "angle_deg": 194.4,
+      "raw_sha256": "bfc6b689103f4983a07db4afa9ba6f2d1bbd62b5d8e26055f254230a7630bf81",
+      "png_sha256": "ccc1b35118035e576b7ba7ecbe320643ba85d04a5a6b333fbf6df8f242ac6a4c"
+    },
+    {
+      "index": 28,
+      "angle_deg": 201.6,
+      "raw_sha256": "99c8d6b4bbd5736923459c7fe27ecd9642fb4454aa16976e4f392ed828232eaf",
+      "png_sha256": "097b27caed74ac2cc50e85894116c192a10d0a9ba4ae05a8fcf93bb77d722fb6"
+    },
+    {
+      "index": 29,
+      "angle_deg": 208.8,
+      "raw_sha256": "f1df2a243e2fefd852826a6d17c89aa0e5e6eb85a8557d2c3428ed9499dde558",
+      "png_sha256": "c9fafc2a7b56a335359659f49eb72abce804e1c4a6e77bc09b4c5ce82f72d5b1"
+    },
+    {
+      "index": 30,
+      "angle_deg": 216.0,
+      "raw_sha256": "aa2d95f3515b29eb7606040818d49ed2efa1b4560de5bb4943b317fc0838f713",
+      "png_sha256": "d774ce9bad25676136508bd1c7a341d160b5edcd793d0819ccf6eb08e8fe941b"
+    },
+    {
+      "index": 31,
+      "angle_deg": 223.2,
+      "raw_sha256": "ee64d86d217aed7fa02d8c73f9f98c912fb659e18d23b4d56bc1373655eee76f",
+      "png_sha256": "279812e1a3eae75a6dfaa61110ea4b9da27123c540d4e03ca28bb1d4a1dd7f31"
+    },
+    {
+      "index": 32,
+      "angle_deg": 230.4,
+      "raw_sha256": "47c7a72788949adc3344a4fde19979ddacc13dac15fa8f640e80e5b7dec33eff",
+      "png_sha256": "6c9a90927797847597c3c34a3fe324a84bc1aae2fc3e2b4d611d42934c9e6767"
+    },
+    {
+      "index": 33,
+      "angle_deg": 237.6,
+      "raw_sha256": "9e00673b7376a4cdaf11a4944e66836eeb214bd40693ec79f34841322ee5df5b",
+      "png_sha256": "1e3da0221153f7130d17d09893c57e2d1bc63829c3f23b2c02568851f39b8ff2"
+    },
+    {
+      "index": 34,
+      "angle_deg": 244.8,
+      "raw_sha256": "352b28ae344c543d91f8e6e7c76211c085e0d3f85b68b3949fb6bcdff3ac0bea",
+      "png_sha256": "e9b7d72eed9b5a76656d0419ebcd39940be36845d3531548df586d2d8768f9da"
+    },
+    {
+      "index": 35,
+      "angle_deg": 252.0,
+      "raw_sha256": "2f4203736ca1b8ba2954d98db2fac6b2ab7974c7198eca80f201ee0ce475bba9",
+      "png_sha256": "fe01e60c64317868dbf206360c0fa1f65e9279270c1ebfdab21c2af144cee4a7"
+    },
+    {
+      "index": 36,
+      "angle_deg": 259.2,
+      "raw_sha256": "b94558f3e6ba4b62a50a2a3760cf50423b8ca3507808aa7f57fa38e6740fc50f",
+      "png_sha256": "c8dc789d2dc16b8365b75b081342fc2ff4f9dafa2b7b1bacc9f356eadd08c74a"
+    },
+    {
+      "index": 37,
+      "angle_deg": 266.4,
+      "raw_sha256": "428e41e582f0ea5f92674b262d0b02738aba9c5d3a6efdcafe068bd4af4f68e5",
+      "png_sha256": "8b3a8e5ffee315a6349c53fad05533485ba9249a4c05ea6ee1c8960ea44de8b9"
+    },
+    {
+      "index": 38,
+      "angle_deg": 273.6,
+      "raw_sha256": "c636153e506df3d9c3654139f17ebf5757fe05bd2cf49ff0044c6981e5ce3e70",
+      "png_sha256": "79e354f8853c4b680db7f5c746d3e34787e39364baa6eeba5a44d6542e49ba66"
+    },
+    {
+      "index": 39,
+      "angle_deg": 280.8,
+      "raw_sha256": "f274c5b8a52c36bf7f143c02303eb0428324675007d1902aa2d15db5eb2727d6",
+      "png_sha256": "5d8bd76684bd53c1498834c0f77d0300ffa68065350027e215f684c1b915ce07"
+    },
+    {
+      "index": 40,
+      "angle_deg": 288.0,
+      "raw_sha256": "247fd0c2d85ec48aca2e8dd8e0d579841e09094060c63a6aaebd826a828ab0f5",
+      "png_sha256": "69fca0c7cb1974f53219959ce8c85c5a9c0f23827bfcf171b1d456963be61407"
+    },
+    {
+      "index": 41,
+      "angle_deg": 295.2,
+      "raw_sha256": "20d1a58ae5a15ccf6c4ade72abd8719ae61de3684822fc4ba4469fbd0f4dcf0f",
+      "png_sha256": "e3f9c206838a356996ffc939ed3da647c10c93946ce9f1329ac598fbd92cad90"
+    },
+    {
+      "index": 42,
+      "angle_deg": 302.4,
+      "raw_sha256": "0d70492558fbb7f3b7bebc22178e4dbc0a4cfcc8ab6a8f31d8d4d46a62704c62",
+      "png_sha256": "dc57a0dac4b5ac4e9c0f89d9b6b74bd99ce1ceb7086256ce299dd4b66a2119a7"
+    },
+    {
+      "index": 43,
+      "angle_deg": 309.6,
+      "raw_sha256": "a9555fb2ce05ba56a2ebf74dc93b6ad10ec31aa9af8dd0cd4592a57ed19b0121",
+      "png_sha256": "0291457b9539671edb347961f17976efcdad095763f284b36229c2399f15d7c9"
+    },
+    {
+      "index": 44,
+      "angle_deg": 316.8,
+      "raw_sha256": "bd75829c2017c54da07ffb1efd96420598324682d4cc107fd099b1bfd36ec688",
+      "png_sha256": "2cdd97aa25975306fdc70ab33bd1044238d42e9e94abcd31f6761eaa71388f7e"
+    },
+    {
+      "index": 45,
+      "angle_deg": 324.0,
+      "raw_sha256": "72625967ed06af3bb8730d75474dfd1ff3b435a78115adbeb2ecdc4439b045ca",
+      "png_sha256": "7662f49e991774fedfc32657654756d3d532991f7e52c1bce56af02b18cb7943"
+    },
+    {
+      "index": 46,
+      "angle_deg": 331.2,
+      "raw_sha256": "808ff4a24d9b86628bf58d3200ef98ce989029d2c3f4515d26de3dd7cae511b6",
+      "png_sha256": "f673ad8ba76e257d2772b0fd63ed150b0f2b62e9081f8c5b5ba54fa7d55d4d27"
+    },
+    {
+      "index": 47,
+      "angle_deg": 338.4,
+      "raw_sha256": "5ac34054a92bf3f549ff6a34c261c63c425281f4829753ab5e059f3c06999517",
+      "png_sha256": "9e4f65745a5e7cfd51abb41a35aaa6a54141ac5432cdba2dbb92c4f6cef28cd1"
+    },
+    {
+      "index": 48,
+      "angle_deg": 345.6,
+      "raw_sha256": "9d04c4b23b4183c6b28a658021d517091a098dbdfda1d1f277cfcde976f6fba1",
+      "png_sha256": "0d4ed38f6894e04e2774f5cd26111780065752f3a8e9e2a5c73fd5d3258aa37f"
+    },
+    {
+      "index": 49,
+      "angle_deg": 352.8,
+      "raw_sha256": "4251677575b2293a9fa37216c784ea600cd303cc5af32aeb0f579dd9a23c11ca",
+      "png_sha256": "79536ba0031eff19ead0bfc28a51223f8673ca62c156a363608c9f59d294cc14"
+    }
+  ],
+  "sequence_rgba_sha256": "ada1903c4c306a5edf63aa1e1fe1d83aec2c29a9f6458141bf92714dd9e4a258"
+}

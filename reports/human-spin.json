@@ -1,0 +1,427 @@
+{
+  "initiative": "human-spin",
+  "stage": "G-human - human-in-the-loop native golden frames",
+  "pass": true,
+  "format": "LGSP v1",
+  "resolution": [
+    320,
+    320
+  ],
+  "frames": 50,
+  "triangles": 1200,
+  "vertices": 3600,
+  "camera": {
+    "projection": "orthographic",
+    "position": [
+      2.591696,
+      1.039558,
+      4.147581
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "ortho_height": 2.15,
+    "yaw_deg": 32.0,
+    "pitch_deg": 12.0,
+    "distance": 5.0,
+    "convention": "right-handed look-at; +X right, +Y up, +Z toward viewer at yaw=0",
+    "fit": "max projected extent over all 50 spin frames, ~8% margin"
+  },
+  "animation": {
+    "frames": 50,
+    "fps": 10,
+    "duration_seconds": 5.0,
+    "spin_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "angle_formula": "theta_i = 2*pi*i/50, i=0..49",
+    "rotation": "right-handed rotation about +Y before the camera view"
+  },
+  "inputs": {
+    "bin": {
+      "path": "fixtures/human-spin/human_spin.bin",
+      "sha256": "3dcccb1cd8db1692745dd87dc3dc3c9a63fdbab33760067dd23683096d109e17",
+      "size_bytes": 62440
+    },
+    "source": {
+      "name": "Human_in_the_Loop_20261209_texture.glb",
+      "sha256": "943fc730173b6c64554048b241ab245a4c95809867b34bfe714c7cafe72004fd",
+      "size_bytes": 37237096,
+      "note": "source GLB is not committed and was not re-read"
+    },
+    "renderer_source": {
+      "path": "poc/gles/examples/model_spin.rs",
+      "sha256": "7465dd87de45c9a22acea1212920cdc05883cfbf539a5e518dd6f129c83d22ed"
+    },
+    "frame_tool_source": {
+      "path": "tools/model_spin_frames.py",
+      "sha256": "7213c2ec4d217624ef5971168cb0ad9b3bd39fdecf5e08b759b3ddb7f2a958ce"
+    }
+  },
+  "outputs": {
+    "frames_dir": "fixtures/human-spin/frames",
+    "manifest": "fixtures/human-spin/human_spin.json",
+    "report": "reports/human-spin.json",
+    "png_count": 50,
+    "png_total_bytes": 504763,
+    "png_min_bytes": 8340,
+    "png_max_bytes": 12469
+  },
+  "sequence_rgba_sha256": "82020feb3d31751e9d35b9d3fc414b01b707db319fd55dc65ada1a9d65a2b496",
+  "frame_hashes": [
+    {
+      "index": 0,
+      "angle_deg": 0.0,
+      "raw_sha256": "c1677a7e26aad6169c857c8c78dad445105a037c778948c80696529b8ced3bf8",
+      "png_sha256": "be7a2c0cbc6a9902b665df51f9fce211cfbd84ca4934bf18b6f6e4e3523650bb"
+    },
+    {
+      "index": 1,
+      "angle_deg": 7.2,
+      "raw_sha256": "1e63c5a8b942d0d59810200ccbbcfed2e7cf491e1a967e721282b7c8a7c4cfb6",
+      "png_sha256": "d23e89ee666c3e62084745e66e1b66d2dfbe59d754c0d1a31ace19cf878b91f7"
+    },
+    {
+      "index": 2,
+      "angle_deg": 14.4,
+      "raw_sha256": "e3aa1057c25f30e6d87f6fca2f79095b4c0443281f752211589eb8aac8cb072e",
+      "png_sha256": "8805dd8d796d765ac182bf7330ed2bae5224756c6b69c25bf9212867196c4e2b"
+    },
+    {
+      "index": 3,
+      "angle_deg": 21.6,
+      "raw_sha256": "dd12c2797c04bb3569a9754195bf5e47deb05bdc8c477cf5867a871024085f64",
+      "png_sha256": "8854eb66fe96ff80a34791f52e2af1d43a1e618a1835b04c10538997f5ec2a1c"
+    },
+    {
+      "index": 4,
+      "angle_deg": 28.8,
+      "raw_sha256": "c12219ad245bbe2af34019566b9ce7423302a991d555b7d8b81766b08829cd2d",
+      "png_sha256": "2e16367e3531281475a2b420564ed3a135d2d4e63132928d10d096c48803ffa9"
+    },
+    {
+      "index": 5,
+      "angle_deg": 36.0,
+      "raw_sha256": "90d7bfc7242396395f1766ddd3e20e83360a621bc27512e5da7888ee1506b0ab",
+      "png_sha256": "0a8e35bcd10c9ee9328a07d35f4b931bc75e107121dfce4b8340a5059ce92faa"
+    },
+    {
+      "index": 6,
+      "angle_deg": 43.2,
+      "raw_sha256": "e90bb4b6a48ee69048492d3a042f4bef57c16af22c37d59dc4bd505028f54d62",
+      "png_sha256": "50e6c3e2d034ac2583738b4c8b886a8bf56506460edba84dec2f677145ee376a"
+    },
+    {
+      "index": 7,
+      "angle_deg": 50.4,
+      "raw_sha256": "a67132be0be39f6e1225215d9a7328df72bb799f3d6bd88cdb1811ceae4b1792",
+      "png_sha256": "84d35d19d4cdf5fec70b5db47d24c0c7e51bd5ed1b9bff82fb6a9d06fdaac422"
+    },
+    {
+      "index": 8,
+      "angle_deg": 57.6,
+      "raw_sha256": "89bcda99ce8675a5be77a2e80e8e770f6977c0f13bda368d4d794d16967b972c",
+      "png_sha256": "013d1918b20f90bfd8e9f073df8c25a3871f5f3e8c2f89fbbc17571cafbf28c4"
+    },
+    {
+      "index": 9,
+      "angle_deg": 64.8,
+      "raw_sha256": "411ac2d30981c26289c6635bac59b7f289e87327578b3bcb3a4435e94861178f",
+      "png_sha256": "07ba2b4cdaee06cde2e04fd0a0c0a462f2072bbfcc0b59f8181656cedc2e66d7"
+    },
+    {
+      "index": 10,
+      "angle_deg": 72.0,
+      "raw_sha256": "6938c503af471e080fdf24f8aa29ed0477ad5adf8cb41af704f6ffad5116ab59",
+      "png_sha256": "0c66c27fd854be25968f45a78f401aeac6bd1b964dde77b31d1bf3165da555ac"
+    },
+    {
+      "index": 11,
+      "angle_deg": 79.2,
+      "raw_sha256": "0161c26c23307999fdf45cce1434f0f5958cb0bf8ac6d845861c6725c4e63a7f",
+      "png_sha256": "c1d512bea069f488ed5e425c6ce832f32ad11f9b7617b1e57b8c84c45698e977"
+    },
+    {
+      "index": 12,
+      "angle_deg": 86.4,
+      "raw_sha256": "c6fd1c38ef4c427c4d90e019583534722c9128fc9aabe99611c53b494e906951",
+      "png_sha256": "ebccdde79598e8f5491d20cd7bbba1dfc79ff04d3e3e0450bb0eef10ced000b6"
+    },
+    {
+      "index": 13,
+      "angle_deg": 93.6,
+      "raw_sha256": "622ca682a1846b78bcfd18f2803754ca738b3e816a0888ffb5e3a134096ef88a",
+      "png_sha256": "6bac276cfe822a0dbd545e4bd746fb9aeb4f483209e01fe2ca5a1d3dfe3e5258"
+    },
+    {
+      "index": 14,
+      "angle_deg": 100.8,
+      "raw_sha256": "66aa760441b7a3c87c39a123630b4c56649b78e3b2aee15e6f69354bbd338632",
+      "png_sha256": "9d7cb9b1e9736ca902891818e1b19decc0daf36336488877fe0fe6dc67c81dc0"
+    },
+    {
+      "index": 15,
+      "angle_deg": 108.0,
+      "raw_sha256": "bc8c126e6519adbffad92189c07747ba743c7e6bb6f99fc388ced33ee7f3556f",
+      "png_sha256": "ccbd0ad890cc51a6417f9546479efa62c217bad94240005f35704f8f67c7ca19"
+    },
+    {
+      "index": 16,
+      "angle_deg": 115.2,
+      "raw_sha256": "abb86ab8a1aa8736a64c81626ac41fe91c0e29be7b48dbd0953ff06401a5e125",
+      "png_sha256": "071ff9a57aff52fb24dbfa4a09a09e4ed4ab8704d97e290be580adca2889abad"
+    },
+    {
+      "index": 17,
+      "angle_deg": 122.4,
+      "raw_sha256": "038672c40ea278ee64d1c0d2f563f887ceb44aa50d622d0e70c18fa36695b9a0",
+      "png_sha256": "8259c9f6db16957f43dde8cfc4a577f6513f150270ae92321636f34b7b97825d"
+    },
+    {
+      "index": 18,
+      "angle_deg": 129.6,
+      "raw_sha256": "52f68fe10c83fd298b8a20b6a52e47c272a7c486c58e7b1eddfc172d8611c734",
+      "png_sha256": "1f0d004b799364f321555ede0b73bc3a11c10b39de0daf13fd6a16376eb5cb23"
+    },
+    {
+      "index": 19,
+      "angle_deg": 136.8,
+      "raw_sha256": "7111804366d9ff0f739885f7fce6cc47fc7fd8e7ab256a4ba9220be0c14e9512",
+      "png_sha256": "15b798f6f17ca1918deed09eb76f2ee352f90e395acfb1a7b38eca836570561b"
+    },
+    {
+      "index": 20,
+      "angle_deg": 144.0,
+      "raw_sha256": "0dbacb13f24a22cd0a7e82ee76b40c508e65b9c8f3eb0949eb7495e034a79199",
+      "png_sha256": "070b6d61dfcddb2775560aba855922397153c4fcf96f0e9bf30a573df7db2c17"
+    },
+    {
+      "index": 21,
+      "angle_deg": 151.2,
+      "raw_sha256": "65fa6b41b298856bef07ca76dba03fdfabbfaf00b9c42a2ecd97bf78bc23661e",
+      "png_sha256": "f55ded12f9c91c0c3c143043d22c68b256dcb2aee4856b9a98d5a772581fd80f"
+    },
+    {
+      "index": 22,
+      "angle_deg": 158.4,
+      "raw_sha256": "1d06d5d597dddcb52456f34ddcd7158578259bb67e67cbb73de367d8dd874039",
+      "png_sha256": "34b9ecea028367f3ca3463129cce61528ed35a0380ce81c53fe5ac8ff5450122"
+    },
+    {
+      "index": 23,
+      "angle_deg": 165.6,
+      "raw_sha256": "501610e887f4cb960afe9222adfa49ffab1bb3170aa086c65df668c7b9d9bb98",
+      "png_sha256": "a59298ace95f864e06823f2fcf6c10bf8381658e6e4bef906eb3c0370b774ee6"
+    },
+    {
+      "index": 24,
+      "angle_deg": 172.8,
+      "raw_sha256": "da777f42f8ee43c5ad65ac513518fb0d075baf82bb2f6951966cc25e077b4164",
+      "png_sha256": "55282539d5975e666c1109092cde5e6cfe8a25a2452cf201b166426184fa42da"
+    },
+    {
+      "index": 25,
+      "angle_deg": 180.0,
+      "raw_sha256": "801f8509efcc0531e237d8eb07887439cf56cc1cfedf7c82c4b0bd614adb437a",
+      "png_sha256": "cd97f416e667cffd3c6c71082f55ebb23aa167cb70cf22a9807b782d3877b083"
+    },
+    {
+      "index": 26,
+      "angle_deg": 187.2,
+      "raw_sha256": "224b93cc898b0066998d00f2eae475a100beab7dec2fae644e88c6a4be545cf7",
+      "png_sha256": "8d04a09c69ef5a6af46415b558decf6e8f544851249681ed5ceed147a93f2a64"
+    },
+    {
+      "index": 27,
+      "angle_deg": 194.4,
+      "raw_sha256": "d77a9c0f50b1b5905ae7d1658598f89f21ab5bcfaf14083f8a9ede44d6809229",
+      "png_sha256": "b928dfc550ba9a3a9579dd0f73e36b5abb34e0aad644a6157c3ae37ffd39ed53"
+    },
+    {
+      "index": 28,
+      "angle_deg": 201.6,
+      "raw_sha256": "0b4d6033c197b88beccbd74428537b6656e99e9e21ab4a2f15d8983178eea659",
+      "png_sha256": "17d01e992b92ced66c291ec520eefbe76c5d919e88f6b4564b59d25d46ad6126"
+    },
+    {
+      "index": 29,
+      "angle_deg": 208.8,
+      "raw_sha256": "b8bda1587ec1b0590198c846d0c12f56ecec88a9678b4cf54e35ab0672f137d2",
+      "png_sha256": "d1ded521c1696a266f636d3b43bf92b07c15f6be832f5b27d26b6a55dffef816"
+    },
+    {
+      "index": 30,
+      "angle_deg": 216.0,
+      "raw_sha256": "fa6b9d268ee1ec15d7f5d14943958f9dbfb1f1193c910c0b2e00a3146bec5785",
+      "png_sha256": "99432b522bdead31b3d0a8170c2dbd3c907f89adbb04467167e68c52637e22b8"
+    },
+    {
+      "index": 31,
+      "angle_deg": 223.2,
+      "raw_sha256": "687885df9831fa1f73f25b15fea1a5d56d2c846485bfeea232d9a92778613ef3",
+      "png_sha256": "e5d0c762f654b8c43a000647713e571e63a65f7252bbacce122705fd2121b2a9"
+    },
+    {
+      "index": 32,
+      "angle_deg": 230.4,
+      "raw_sha256": "78586c211b92f0407c4fa99e39ec3546518d1469d718c58bc6d08507b7cc8332",
+      "png_sha256": "21182a0df589488179f768e299d1b27db3c0c2daa152b904469b4ee93ccfb4eb"
+    },
+    {
+      "index": 33,
+      "angle_deg": 237.6,
+      "raw_sha256": "28b313a07438f99016d600d6c0d1c4a19df27d6075ee2d3ce0b3524746dfbf45",
+      "png_sha256": "6e2f94dd11c16d2ec27e6ab826beb0018087529fd114d3a4a898955867e29228"
+    },
+    {
+      "index": 34,
+      "angle_deg": 244.8,
+      "raw_sha256": "a900d89d16cd65bb8b87ea6c52325cb083dfc268fb949709e5913b96dc75b39a",
+      "png_sha256": "aafcafc08d30c3af88dc263ace3f7148558068222612b1b32c11338b7702d0bc"
+    },
+    {
+      "index": 35,
+      "angle_deg": 252.0,
+      "raw_sha256": "3e4c3d8a3866518fc8e241c728a8000ece8e7c16c7fc284d1b52834f243da183",
+      "png_sha256": "5ca1037a20147dcc262a52599687fbab60f3f163d9208bf08e5f0c0bc049d5f6"
+    },
+    {
+      "index": 36,
+      "angle_deg": 259.2,
+      "raw_sha256": "2d79e91b38907cf69e953e7cd1fdabe4ee9eb302cfc30aab806260d54549f066",
+      "png_sha256": "699c18a28af528ecdf52fb6d7e79db9a97eb2b354d482f3c3c51280fe7bbfaa3"
+    },
+    {
+      "index": 37,
+      "angle_deg": 266.4,
+      "raw_sha256": "a52caf5364dba5af7a830a93b72813f1481e44850ec34d62ff3a991d1d0fc782",
+      "png_sha256": "8a750a65c757b3b5554d89b4377639f42f570a6bff2b2aad36bb1a81fd49638d"
+    },
+    {
+      "index": 38,
+      "angle_deg": 273.6,
+      "raw_sha256": "c246eba4ff15368446c007e06ae1e977ea967491e51dcd685338466d958e1865",
+      "png_sha256": "217da27c01e9b57190cd2872a4bd6fa06c7c92ecdbae138321a0dc90f67a1304"
+    },
+    {
+      "index": 39,
+      "angle_deg": 280.8,
+      "raw_sha256": "b0b43dcdf0b0d34f4c150bc852324eb967cd3d4b47612a86ef8231578a518bdd",
+      "png_sha256": "15a281d725caba3eca857f915d8c8fa8eeebfdd7d1f3ec1fe27c4e72b5a3b6da"
+    },
+    {
+      "index": 40,
+      "angle_deg": 288.0,
+      "raw_sha256": "e998c34a78b145d74bab71c0c160030fcd2402b0fe58c4540fa63fc14627c699",
+      "png_sha256": "eeab59d544088be14b7a5f4c0bd9d6fc9773cf057b3b68f52b9d4f51105c4eaf"
+    },
+    {
+      "index": 41,
+      "angle_deg": 295.2,
+      "raw_sha256": "f6e9fe4ebe8abc42f5a8aac11186f02d0daf995b51bedaa51eae8a12a97afcfc",
+      "png_sha256": "ce09e0acdbb99b3f2818329f06843de7d7a6f4fda0ae61889fe3014943f8dcd0"
+    },
+    {
+      "index": 42,
+      "angle_deg": 302.4,
+      "raw_sha256": "4273423fc0a6369e03016e98fa851879d0f3b7926b18d1ed343f9060fd9c87dd",
+      "png_sha256": "a85a338474d87a0ffb742171f7b919d5669356e1df63d6b0fb0886e155354296"
+    },
+    {
+      "index": 43,
+      "angle_deg": 309.6,
+      "raw_sha256": "e66906a61c1e36f1b000ab93bdf26b12517a978ecfb693e4c9824091bfa63c16",
+      "png_sha256": "0b995c12a55373ac0ea83aab72547f32882ceafdf1d7013f901b9272413d8767"
+    },
+    {
+      "index": 44,
+      "angle_deg": 316.8,
+      "raw_sha256": "3431a56de2da7115af5491d7c55e7f8f579bb89eb0254bf22cba8af30549c452",
+      "png_sha256": "a138024b44ba114d53289db9fb9b5949f9b6f172a20104bfe79836fd89b2afe5"
+    },
+    {
+      "index": 45,
+      "angle_deg": 324.0,
+      "raw_sha256": "deec5c318e91e6dfb716e9000ed0f945bf45ca1377371b1ee7db3e59e486329a",
+      "png_sha256": "f913306f0861c6cbf3d0946494b9c356a3b9cd1bd8a24f6f296f5b69d415132c"
+    },
+    {
+      "index": 46,
+      "angle_deg": 331.2,
+      "raw_sha256": "4ee69d1e0a200b5df4ee9a3c700a191f469cdc403943bba749152ee724cc0832",
+      "png_sha256": "7022881c84652961b2635b8d8bb57619b6049b2d0cfbed643bdaf1c7bc97a12c"
+    },
+    {
+      "index": 47,
+      "angle_deg": 338.4,
+      "raw_sha256": "8b418c10afd7085ba5e92decc4953be3a92d387cadc3a20f195421426c2d1808",
+      "png_sha256": "a703335d52d8f5d44f260a85fafb68f26da432b88769d50906f969da02c0b47e"
+    },
+    {
+      "index": 48,
+      "angle_deg": 345.6,
+      "raw_sha256": "4c8d389112ec251a1e1c72fd2d9edf291bc6e9c2030ae1e1502fecdff24d0422",
+      "png_sha256": "6bd5ea59e4a32e17632850852687c0f450dad2d6722ba0b1c2e7566530e0a32b"
+    },
+    {
+      "index": 49,
+      "angle_deg": 352.8,
+      "raw_sha256": "028025044535ec0403cb194112c36b156102acda3186cbd57bffe6187c14a42a",
+      "png_sha256": "7bb6ae9a2119ee4fef0d97fe3db18556fc397aa3b3677a72cf975f0c7292cfb1"
+    }
+  ],
+  "checks": {
+    "snapshot_restore_frame_25_to_26": "self-test PASS frame25 1ec27ef450a3f035 frame26 a091cc51996104fb restored-identical",
+    "determinism": {
+      "runs": 2,
+      "byte_identical": true,
+      "first_difference": null
+    },
+    "manifest_check": "CHECK PASS frames=50 (python3 tools/model_spin_frames.py --fixture fixtures/human-spin --check)"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "python": "3.9.6",
+    "pillow": "11.3.0",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "timings": {
+    "note": "host wall-clock, measured outside the deterministic frame loop",
+    "render_wall_ms": 1431.7,
+    "convert_wall_ms": 361.6
+  },
+  "commands": {
+    "generate": "python3 tools/model_spin_frames.py --fixture fixtures/human-spin --render --determinism --quiet",
+    "check": "python3 tools/model_spin_frames.py --fixture fixtures/human-spin --check",
+    "self_test": "cargo run -q -p lodolite-gles --locked --offline --example model_spin -- --bin fixtures/human-spin/human_spin.bin --camera-pos 2.591696,1.039558,4.147581 --camera-target 0,0,0 --up 0,1,0 --ortho-height 2.15 --background 0,0,0,0 --frames 50 --width 320 --height 320 --self-test"
+  },
+  "visual_inspection": {
+    "frames_inspected": [
+      0,
+      25,
+      49
+    ],
+    "notes": [
+      "frame 0: front view; low-poly bearded figure with dark shirt, arms and legs readable; blue chest sphere and orbiting white/grey molecular spheres visible on a transparent background",
+      "frame 25: back view at 180 degrees; head, shoulders and body silhouette correct; orbiting spheres present on both sides",
+      "frame 49: 352.8 degrees, nearly front again and visually consistent with frame 0, confirming a continuous single revolution",
+      "spin direction and framing are sane; no clipping of the figure or spheres observed"
+    ],
+    "not_used": "fixtures/human-spin/preview.png is a painter preview only and was not used as a golden frame"
+  },
+  "caveats": [
+    "Native GPU frames are a golden master for cross-surface parity, not an independent correctness oracle for the rasterizer.",
+    "Source GLB was not available/re-read; source pin is carried from human_spin.json.",
+    "Version unchanged; this stage adds frames and hashes only."
+  ]
+}

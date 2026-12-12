@@ -1,0 +1,14 @@
+[package]
+name = "ldlt-gpu-web"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "ldlt_gpu_web"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+ldlt-gles = { version = "0.1.0", path = "../ldlt-gles" }
+ldlt-gpu-profile = { version = "0.1.0", path = "../ldlt-gpu-profile" }

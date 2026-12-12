@@ -1,0 +1,32 @@
+[package]
+name = "ldlt-gpu-device"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+authors = ["Jarad Peckenpaugh"]
+license = "MIT"
+description = "Deterministic no_std GPU device for the arm-rs syscall-400 reference scene"
+repository = "https://github.com/jpeckenpaugh/ldlt-gpu"
+documentation = "https://docs.rs/ldlt-gpu-device"
+readme = "README.md"
+keywords = ["gpu", "no_std", "gles", "deterministic", "framebuffer"]
+categories = ["no-std", "graphics", "embedded"]
+include = [
+    "src/**/*.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "Makefile",
+]
+
+[lib]
+name = "ldlt_gpu_device"
+path = "src/lib.rs"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+
+[dependencies]
+ldlt-gpu-protocol = { version = "0.1.0", path = "../ldlt-gpu-protocol" }
+ldlt-gles = { version = "0.1.0", path = "../ldlt-gles" }

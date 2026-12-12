@@ -1,0 +1,67 @@
+name: rust workspace
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-workspace-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: fmt, clippy, tests, wasm
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+
+      - name: Test workspace
+        run: cargo test --workspace --locked --offline
+
+      - name: Test device crate
+        run: cargo test -p ldlt-gpu-device --locked --offline
+
+      - name: Build workspace for wasm32
+        run: cargo build --workspace --locked --offline --target wasm32-unknown-unknown
+
+  package:
+    name: package protocol and gles
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Package and list ldlt-gpu-protocol
+        run: |
+          cargo package -p ldlt-gpu-protocol --locked
+          cargo package -p ldlt-gpu-protocol --list
+
+      - name: Package and list ldlt-gles
+        run: |
+          cargo package -p ldlt-gles --locked
+          cargo package -p ldlt-gles --list
+
+      # ldlt-gpu-device depends on unpublished sibling crates. Its package
+      # gate uses the documented local-registry bootstrap (see PUBLISHING.md)
+      # and is intentionally not run here until both dependencies are public.

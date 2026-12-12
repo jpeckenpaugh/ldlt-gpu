@@ -1,0 +1,595 @@
+{
+  "format": "LGSP",
+  "version": 1,
+  "source": {
+    "name": "Lodalite_Stone_gold_and_blue.glb",
+    "sha256": "a18f2607875baf6601ea89614e1c848517fa67e438265d7f746e20a8f0bc6251",
+    "size_bytes": 56769424,
+    "mesh": {
+      "vertices": 203435,
+      "triangles": 388304,
+      "bounds": {
+        "min": [
+          -0.7453060150146484,
+          -0.951960027217865,
+          -0.1843090057373047
+        ],
+        "max": [
+          0.743153989315033,
+          0.9514139890670776,
+          0.1840450018644333
+        ]
+      }
+    }
+  },
+  "output": {
+    "bin": "gem_spin.bin",
+    "sha256": "0790fca3d14f9d23819990c141699b20c54a3dc7045b429aa3c18911f1ef655a",
+    "size_bytes": 19280,
+    "vertices": 1110,
+    "indices": 1110,
+    "triangles": 370,
+    "bounds": {
+      "min": [
+        -0.7231878042221069,
+        -0.9281321167945862,
+        -0.18207953870296478
+      ],
+      "max": [
+        0.7268841862678528,
+        0.926237165927887,
+        0.1821995973587036
+      ]
+    }
+  },
+  "reduction": {
+    "method": "voxel-grid vertex clustering followed by convex hull",
+    "details": "source vertices averaged per voxel, convex hull of cluster centres; the source's 38 open surface patches make direct quadric decimation produce cracks and spikes",
+    "voxel_size": 0.12,
+    "cluster_points": 404,
+    "hull_vertices": 187,
+    "hull_triangles": 370,
+    "tools": {
+      "python": "3.12.15",
+      "numpy": "2.5.5",
+      "trimesh": "5.2.2",
+      "scipy": "1.18.1",
+      "pillow": "13.0.0"
+    }
+  },
+  "color_bake": {
+    "base_color_texture": {
+      "embedded_jpeg": "8192x8192"
+    },
+    "source_sample": "bilinear base-colour sample at source-triangle UV centroid",
+    "face_assignment": "nearest source-triangle centroid in 3D",
+    "shading": "linear-light Lambert: c_linear * (ambient + diffuse * max(0, n\u00b7L)), then sRGB encode and quantise",
+    "light_direction": [
+      -0.33258003670190595,
+      0.617648639589254,
+      0.7126715072183699
+    ],
+    "ambient": 0.82,
+    "diffuse": 0.38,
+    "gamma": 2.2,
+    "palette_size": 28
+  },
+  "palette": [
+    [
+      39,
+      51,
+      77,
+      255
+    ],
+    [
+      56,
+      66,
+      85,
+      255
+    ],
+    [
+      57,
+      73,
+      114,
+      255
+    ],
+    [
+      72,
+      72,
+      90,
+      255
+    ],
+    [
+      76,
+      82,
+      103,
+      255
+    ],
+    [
+      84,
+      94,
+      119,
+      255
+    ],
+    [
+      88,
+      86,
+      95,
+      255
+    ],
+    [
+      89,
+      78,
+      81,
+      255
+    ],
+    [
+      94,
+      114,
+      161,
+      255
+    ],
+    [
+      97,
+      95,
+      102,
+      255
+    ],
+    [
+      98,
+      103,
+      118,
+      255
+    ],
+    [
+      106,
+      106,
+      118,
+      255
+    ],
+    [
+      109,
+      118,
+      145,
+      255
+    ],
+    [
+      110,
+      115,
+      124,
+      255
+    ],
+    [
+      112,
+      97,
+      90,
+      255
+    ],
+    [
+      116,
+      106,
+      105,
+      255
+    ],
+    [
+      121,
+      114,
+      113,
+      255
+    ],
+    [
+      121,
+      117,
+      120,
+      255
+    ],
+    [
+      121,
+      119,
+      131,
+      255
+    ],
+    [
+      121,
+      124,
+      133,
+      255
+    ],
+    [
+      121,
+      130,
+      140,
+      255
+    ],
+    [
+      125,
+      139,
+      157,
+      255
+    ],
+    [
+      132,
+      128,
+      130,
+      255
+    ],
+    [
+      136,
+      117,
+      102,
+      255
+    ],
+    [
+      143,
+      129,
+      119,
+      255
+    ],
+    [
+      150,
+      141,
+      137,
+      255
+    ],
+    [
+      153,
+      153,
+      152,
+      255
+    ],
+    [
+      180,
+      183,
+      180,
+      255
+    ]
+  ],
+  "frame": {
+    "width": 320,
+    "height": 320,
+    "background": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "camera": {
+    "projection": "orthographic",
+    "position": [
+      2.581687,
+      1.124755,
+      4.131563
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "ortho_height": 2.25,
+    "yaw_deg": 32.0,
+    "pitch_deg": 13.0,
+    "distance": 5.0,
+    "convention": "right-handed look-at; +X right, +Y up, +Z toward viewer at yaw=0"
+  },
+  "animation": {
+    "frames": 50,
+    "fps": 10,
+    "duration_seconds": 5.0,
+    "spin_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "angle_formula": "theta_i = 2*pi*i/50, i=0..49",
+    "rotation": "right-handed rotation about +Y before the camera view"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "angle_deg": 0.0,
+      "raw_sha256": "1d07ccff08ede91b7b3117e368c3515904690b01ae37be83a4119f7d6cce576c",
+      "png_sha256": "0fd64f99d2a288ea70348e466d2b066bb75a9fef904f3eb89ceb931066c560db"
+    },
+    {
+      "index": 1,
+      "angle_deg": 7.2,
+      "raw_sha256": "9b9036d5836957b20b0c089a2b6d9caf8c0ed609ab5dbf9dcbf3b9ad6c946e4c",
+      "png_sha256": "f604b778a2f2bbebb4b2a952c76f4f13306533034d1da60ad44a42e8f248e591"
+    },
+    {
+      "index": 2,
+      "angle_deg": 14.4,
+      "raw_sha256": "86cb3a3d805f36d6047eabb73cf0e43b8f121421270c211f2c5396f7d96d627c",
+      "png_sha256": "f93cc3f67aa96b30035162dd408d29b68e5d006471df11dbf960ffc380620bb6"
+    },
+    {
+      "index": 3,
+      "angle_deg": 21.6,
+      "raw_sha256": "5f47bd5afda383921ccc88cc40a83db6986b5242a1a17df2b905f7442ba7863c",
+      "png_sha256": "0d1830e778102ea601e099cd256d64af0c661d992e7e15d145c485e2ab1b02fe"
+    },
+    {
+      "index": 4,
+      "angle_deg": 28.8,
+      "raw_sha256": "229895fff69da5b1240a45fc0bda094fb7363ed8aa5bb931764844db8ef84e09",
+      "png_sha256": "307e9b5aa794dba91e0cc687b71848edaa71af03e0b09414d3b3837d3c74a338"
+    },
+    {
+      "index": 5,
+      "angle_deg": 36.0,
+      "raw_sha256": "bed321136a6a608412c904eaa58e01483eeb2ffb70eec85e5af11fdf526c704b",
+      "png_sha256": "f7a2c779ff27c5f5be0f6cc20522f1a66df4b903697988072f7acb30defa4991"
+    },
+    {
+      "index": 6,
+      "angle_deg": 43.2,
+      "raw_sha256": "a99b4e0d2c67c19b8d12030401084ab76a9f79fdbd3f0678fe6364b96934f3ae",
+      "png_sha256": "f7dbaab5f363de8f85205b3031280d5d07472375aed26ed94dd13e5962f500e6"
+    },
+    {
+      "index": 7,
+      "angle_deg": 50.4,
+      "raw_sha256": "093173075a9b0d1cee1090c11a10a62a6b263f2fa86005bb3b6b3aa1372eaacb",
+      "png_sha256": "97a25bdb934265ab9e585d91252db10b9af03c71d306dd70f17d24772675aeed"
+    },
+    {
+      "index": 8,
+      "angle_deg": 57.6,
+      "raw_sha256": "d9a8791b3aaee58424dd9965362598607184a2a23531465ea7da46b3dc4f6cc3",
+      "png_sha256": "dd1bc66861d285cca0741160083d7852d1359e4144b27dea42cc39293b2cb271"
+    },
+    {
+      "index": 9,
+      "angle_deg": 64.8,
+      "raw_sha256": "f70aa8772f5ab579b7f4461ccee755d953ffdaf9e6c7d876330b8af1db7613ba",
+      "png_sha256": "6c58193be9f1988024c68c0cdf98f2d410e22683cd57ae94871b49cee61ee00c"
+    },
+    {
+      "index": 10,
+      "angle_deg": 72.0,
+      "raw_sha256": "f5a24f60597220f872a39b1eed7b9b17c3830cf2c136539e13547ba238f02760",
+      "png_sha256": "a82d2bfe2b20426083f2a49a75268770727bac6e3df0c845ce22ad94ea727325"
+    },
+    {
+      "index": 11,
+      "angle_deg": 79.2,
+      "raw_sha256": "9dd22f2a551ce79f76ba65caabe5e2db4d970358ef63740cdf8e180d340a1dbe",
+      "png_sha256": "4a81f0738ab2f90cdba946cf24f862a36f66edf66221786e64a74483a2f8e19f"
+    },
+    {
+      "index": 12,
+      "angle_deg": 86.4,
+      "raw_sha256": "33585c68100e33a6e2fa091ffda245c55b6947e14e215d6005aaf3652872736a",
+      "png_sha256": "3b56d3dabb9b2a1301146ec7940a607c5353e7eae2f4671bf0b8a7c7a3609fc0"
+    },
+    {
+      "index": 13,
+      "angle_deg": 93.6,
+      "raw_sha256": "3e35d0431787d5f25b1043cf36736c9f528b832fe9b2dda98537ccb568f7243c",
+      "png_sha256": "d9d63109a4c51ff69ff60919992503291a102b2efb3b2f2a0fb9e478a468b72e"
+    },
+    {
+      "index": 14,
+      "angle_deg": 100.8,
+      "raw_sha256": "1e601f708aa94d31ba73739cf32555abe0c6569e5f25e12890d5fd1dbf8b55c4",
+      "png_sha256": "ed149069ad5188be8c02f96b463f50ff430f60ccbe115f18a86097bbb8795f97"
+    },
+    {
+      "index": 15,
+      "angle_deg": 108.0,
+      "raw_sha256": "9f6f8324c07a318fd8124ce1e3556f8dfe9da9892ea772af1b2dd89d726268e4",
+      "png_sha256": "d140c166ad491445065ab6958d2c7b4a3a2ef98b159eb1359e92fe2f73b8d9c1"
+    },
+    {
+      "index": 16,
+      "angle_deg": 115.2,
+      "raw_sha256": "96613f0c87ad91e085c308ce2723db58c5f109a4b34d03c8db805feb760727de",
+      "png_sha256": "ee9492b0bd98999c4935d1abe3df224531328cf9ac8224317050d63770e8fbcb"
+    },
+    {
+      "index": 17,
+      "angle_deg": 122.4,
+      "raw_sha256": "9558f61d035aa99fe6c1177e537697123489bd5f19a62ae16e675e83c3eb3efd",
+      "png_sha256": "ae1121cb2032b9ec9446bd6787268799982709933624dff479265e8eb2f3678c"
+    },
+    {
+      "index": 18,
+      "angle_deg": 129.6,
+      "raw_sha256": "8565d9ed522ab9e5b48168bf4f302d406d252fae76810057f63ca622aa33ea23",
+      "png_sha256": "5734420580393ea89309f1dc9581e4371d55f84a5b835f4b7a1f9b3ed278aa67"
+    },
+    {
+      "index": 19,
+      "angle_deg": 136.8,
+      "raw_sha256": "452e653fd02113bf400a44bb341ec5e2f1d504be6d8032a0969184c31cd9addd",
+      "png_sha256": "c734a1cccc622591dcde326cce5478734b8d5bfcd3b244a68e45008b390372c0"
+    },
+    {
+      "index": 20,
+      "angle_deg": 144.0,
+      "raw_sha256": "92b77414da312d61efc63a3c9ab91052a245a025070475aec584cae28dc87a6a",
+      "png_sha256": "d366e70079d3a1c198122216684e48552ffd3fe76ae835ef46ca3f761bcdbf21"
+    },
+    {
+      "index": 21,
+      "angle_deg": 151.2,
+      "raw_sha256": "36d3b08ac0630d2d620cb97cdf5524049ad4803f227af216d28a583facc90407",
+      "png_sha256": "4aa2ef772ec2a23a1b6c3589b1b943e27c41accb97237137ad25dbebbf8a71be"
+    },
+    {
+      "index": 22,
+      "angle_deg": 158.4,
+      "raw_sha256": "497d503623532415493bc727eed936295478c5f64aac041a3cf0c0e94c3ae407",
+      "png_sha256": "360f4a159e82a7d881742c8acc98e5ff97169637a462347f5d9c04e943ffc8c6"
+    },
+    {
+      "index": 23,
+      "angle_deg": 165.6,
+      "raw_sha256": "4dc34174f74fdd3df74e16dfab12e74a3a501c548bdc966e20ad511f5b439a7f",
+      "png_sha256": "5daeecb33fbebe47aa626294f284bfc3991f25ad9667b488a0950f5d16409ceb"
+    },
+    {
+      "index": 24,
+      "angle_deg": 172.8,
+      "raw_sha256": "eb04ea4a38cc3599b949b1f3e95867b619b44091bdd5f8b6e092d82d7230400b",
+      "png_sha256": "b2686cc6e8b98e9b82258222c8144213bc65f5ef247b2e2dd1860b0128193522"
+    },
+    {
+      "index": 25,
+      "angle_deg": 180.0,
+      "raw_sha256": "4e49fbe7f8b3570e249a11a9c38533c0d516faff839e7f469b727c9ebd8e980b",
+      "png_sha256": "5bcae565037acb63d252f01c63aa744687c9334d1af7c8beb74a02ace5e366f2"
+    },
+    {
+      "index": 26,
+      "angle_deg": 187.2,
+      "raw_sha256": "5919d8868c76e865a2363e3a89b249eea10087dcee453930c42ad7374e8a8312",
+      "png_sha256": "526e2d98be4e4907f3e92fde860b6f5b4be92d1848e00faa5e6490409d46086b"
+    },
+    {
+      "index": 27,
+      "angle_deg": 194.4,
+      "raw_sha256": "7420ef58aad4c9478e81402350c0fed54b8125c830698a0dd7556d6c10f486a1",
+      "png_sha256": "9bb4b72b0b0c62299ca76ad1296d4805e4676f16d73fc23d64c0523cf15b8fae"
+    },
+    {
+      "index": 28,
+      "angle_deg": 201.6,
+      "raw_sha256": "b4acf3c08fec20ef125678e2a5bbc78156d00842e555894c7129e7dace6f6053",
+      "png_sha256": "6d9eb7fa32af1ed595917304f67d0549152a39626ee18f2adfa9b93d7ad8d3f1"
+    },
+    {
+      "index": 29,
+      "angle_deg": 208.8,
+      "raw_sha256": "ed543b16d370077898f4573f228f0ff6123dd2e33274926bfebfd1f5c7cf011d",
+      "png_sha256": "9639ecb36d6aa679368eaff8ee5348e4e0e4bb4dcf7959cf83ada741a92e4e8a"
+    },
+    {
+      "index": 30,
+      "angle_deg": 216.0,
+      "raw_sha256": "8f650288eb6e97bcc26ee64b5061b632f8b8070b824049e1ccd6625e5dbaa691",
+      "png_sha256": "08798463605a5e93b4e909679c2e054180daaa181d13058b660fbd7fb2685c52"
+    },
+    {
+      "index": 31,
+      "angle_deg": 223.2,
+      "raw_sha256": "8ac0db47f2217669b13cde8ea9fe96fbdf1168f04b05f3f3c318899e9dab9f34",
+      "png_sha256": "07a45ff25f4a51eb64c99100dfd9fc6132764f6882dc5d5bbb92ae2818dbc76d"
+    },
+    {
+      "index": 32,
+      "angle_deg": 230.4,
+      "raw_sha256": "e74cf8bdda1ac90b3ca580102f468eaf4415eae04b70552f1215d4a49c4789e8",
+      "png_sha256": "bd9d59c65cdac358aa46c69a0eb8f8cec31c62bbab1fb2cafcf239d67e800798"
+    },
+    {
+      "index": 33,
+      "angle_deg": 237.6,
+      "raw_sha256": "b3809d1e0782c0f0f588cb0ff72c8a9f797f6f64814fca0f243ae1fabb713af4",
+      "png_sha256": "69b23aeb456ffe3ef492996a78f9abb8996a5e9f95eb8f7705696abbbb5fdf51"
+    },
+    {
+      "index": 34,
+      "angle_deg": 244.8,
+      "raw_sha256": "35d4f306a89059d24558b588ca5156660825747d63341e01e8e2d04d059696f0",
+      "png_sha256": "ead9cef87f21a47c8dbf5b9669ac54e2acee16ea67ecf9870a2e4d8e265c6fd7"
+    },
+    {
+      "index": 35,
+      "angle_deg": 252.0,
+      "raw_sha256": "b04a0371cfcae36fb8ad54c8f3bf20b95a6f4328fd5a2de7d7a4df75eab84791",
+      "png_sha256": "9acd1298475b71391f2179fcc01243257123beae5a6b8af4881bde3ff2319edf"
+    },
+    {
+      "index": 36,
+      "angle_deg": 259.2,
+      "raw_sha256": "8be8310679c18c0aa3d9d7f28a898cddeafe52c32730f7ea204fb62afc21b73a",
+      "png_sha256": "441e314e0ec1274a0e83984b79aa2a5f139ce59455ec0876e3861b3f88c0e965"
+    },
+    {
+      "index": 37,
+      "angle_deg": 266.4,
+      "raw_sha256": "d2a196b614cd9abb91cb2a0feb442aba24d9bf5189b449979a6d4085b3e8dc35",
+      "png_sha256": "d93e80ffcf15be967c93c9e15eb9b712f30d52505cc8fa8964b8eecbe5490fd3"
+    },
+    {
+      "index": 38,
+      "angle_deg": 273.6,
+      "raw_sha256": "1dc8b701dd99bad5fa6ce1024392e8fc2664298ba5655f45a6696967f6cc8040",
+      "png_sha256": "1c67b37b4eaab4985795a68ed69ea4f1cb4f011c64c7af09f7c2cbf2a4c2784e"
+    },
+    {
+      "index": 39,
+      "angle_deg": 280.8,
+      "raw_sha256": "503e95ab8587d1f30dd67e38533188334b046f8c087b934f6aed78c769bf5b15",
+      "png_sha256": "e6e5fd9d240e18210f8cb0f87d598a5fee26406dc2d4204d623ede917310f3fc"
+    },
+    {
+      "index": 40,
+      "angle_deg": 288.0,
+      "raw_sha256": "b97cd7ebdc8b7e781c1b16fbc67ce4287f0113f4e1b8017d3d3da436ceebdd20",
+      "png_sha256": "f5605ef04cd461bf9120d2785e6179792c2058bb9452bd9cd300b9d230feb551"
+    },
+    {
+      "index": 41,
+      "angle_deg": 295.2,
+      "raw_sha256": "821ae5a85e5ac21d24eedfdf376d07b78ef4ba51e7a6aa22b36665c1a82b47ac",
+      "png_sha256": "a38541056ac38cc151a406920ed22c4eea8f5eeef3de34d8bfbae1f6ce7cb09b"
+    },
+    {
+      "index": 42,
+      "angle_deg": 302.4,
+      "raw_sha256": "d997d0c385978808745162b2277601b1cac3c621a05907d9af8ede2773a46eb8",
+      "png_sha256": "bacf6d5ef8824ed900b7c0b7bad202ecfea4d3323970cafaeb9123757f872777"
+    },
+    {
+      "index": 43,
+      "angle_deg": 309.6,
+      "raw_sha256": "e2171f38320038ef679b7444e51e2fe4e16ac0b76e18e4438e1d789777e9b5f6",
+      "png_sha256": "53b7b56eb5be8c62965ba80dc201db41ac13bac744a0f4692ef9677a84f1fa5d"
+    },
+    {
+      "index": 44,
+      "angle_deg": 316.8,
+      "raw_sha256": "5b13c60e52f4137151a506da67c31af6635c07d834251a2a996908ec6f02185b",
+      "png_sha256": "1f41d461baceefb130f61c8d89773b30024daf94b70ea237ad3da313ba2ecf72"
+    },
+    {
+      "index": 45,
+      "angle_deg": 324.0,
+      "raw_sha256": "5799a05742c830247722b8f61d817ccdc853de869c15919b7e6f2f07a0506900",
+      "png_sha256": "d3e6ba3c8bf781558e558dedd13a16a2209e6e1cf66eb9905ece8bc9616d9914"
+    },
+    {
+      "index": 46,
+      "angle_deg": 331.2,
+      "raw_sha256": "041ffd9c8cc3f833613e4c24e516479d7c8611d8a916aa4aa80dea1847863ac0",
+      "png_sha256": "6d9e5f1c1d038d05eeccd771e7e37f547a698b226d2450c427bcb792f2ad140a"
+    },
+    {
+      "index": 47,
+      "angle_deg": 338.4,
+      "raw_sha256": "11532cd912d01fab783201ff6aa3057ad7a4164eb964ad88635b6762b9196e62",
+      "png_sha256": "3cd9d5a13e713c92536cfd1d48c9ec752bcd37fa1ad181634a4fa8970c4f3aa2"
+    },
+    {
+      "index": 48,
+      "angle_deg": 345.6,
+      "raw_sha256": "0def6b384b5b8dadb5cddab43938e3c65b64dd78d2d39bb45fd4c58e0a44f975",
+      "png_sha256": "0f9679244b55b782f43daca1ae2e3aafb57b35a4f6b42a46e71dbaa44c91177f"
+    },
+    {
+      "index": 49,
+      "angle_deg": 352.8,
+      "raw_sha256": "8111675fc65ff708ebf5b9f8b82d3a460a45376c62d5930056329a54d526e6bc",
+      "png_sha256": "8b67bd6aa955513e6188a3cfbe4f3f6953a119edc944a8242efa7ac80563fc7d"
+    }
+  ],
+  "sequence_rgba_sha256": "5c70c72f32b2b503705eb522fe1470e2f66f8792408edb908291530447b951e7"
+}

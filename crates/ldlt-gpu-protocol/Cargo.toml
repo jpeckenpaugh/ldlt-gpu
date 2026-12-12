@@ -1,0 +1,24 @@
+[package]
+name = "ldlt-gpu-protocol"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Frozen command stream for the arm-rs GPU appliance (syscall 400)"
+repository = "https://github.com/jpeckenpaugh/ldlt-gpu"
+documentation = "https://docs.rs/ldlt-gpu-protocol"
+readme = "README.md"
+keywords = ["gpu", "no_std", "protocol", "syscall", "deterministic"]
+categories = ["no-std", "embedded", "rendering"]
+include = [
+    "src/**/*.rs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+]
+
+[lib]
+name = "ldlt_gpu_protocol"
+path = "src/lib.rs"
+
+[dependencies]

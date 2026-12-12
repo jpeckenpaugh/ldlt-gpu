@@ -1,0 +1,152 @@
+{
+  "schema": "lodolite.gpu.harness/1",
+  "ui": {
+    "minVersion": "0.1.1"
+  },
+  "build": {
+    "id": "wasm-20261212-041405",
+    "renderer": "cad3580",
+    "wasmSha256": "24ff34a36ca3ab2ba94cb4237aa704b1245b2de4b87329c41dda37e600020e06",
+    "builtAt": "2026-12-12T04:14:05Z",
+    "toolchain": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "wasmOpt": "wasm-opt version 133"
+    }
+  },
+  "abi": {
+    "version": 1,
+    "transport": "wasm"
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 720
+  },
+  "capabilities": {
+    "reference": true,
+    "checkers": true,
+    "gemSpin": true,
+    "modelSpin": true,
+    "compute": false,
+    "glsl": false,
+    "profile": true,
+    "snapshot": true
+  },
+  "tests": [
+    {
+      "id": "model-spin",
+      "label": "3D Workloads",
+      "description": "50-frame 3D spins of the Lodolite models.",
+      "kind": "spin",
+      "frames": 50,
+      "width": 320,
+      "height": 320,
+      "models": [
+        {
+          "id": "gem",
+          "label": "Lodolite gem",
+          "fixture": "fixtures/gem-spin/gem_spin.json",
+          "framesDir": "fixtures/gem-spin/frames",
+          "expectedSequence": "5c70c72f32b2b503705eb522fe1470e2f66f8792408edb908291530447b951e7"
+        },
+        {
+          "id": "npu",
+          "label": "NPU board",
+          "fixture": "fixtures/npu-spin/npu_spin.json",
+          "framesDir": "fixtures/npu-spin/frames",
+          "expectedSequence": "2f9116bee76374f3caed8143e65f6a3ce62da60a618b606e06052ed83aae8d3a"
+        },
+        {
+          "id": "human",
+          "label": "Human-in-the-Loop",
+          "fixture": "fixtures/human-spin/human_spin.json",
+          "framesDir": "fixtures/human-spin/frames",
+          "expectedSequence": "82020feb3d31751e9d35b9d3fc414b01b707db319fd55dc65ada1a9d65a2b496"
+        },
+        {
+          "id": "buddha",
+          "label": "Digital Buddha",
+          "fixture": "fixtures/buddha-spin/buddha_spin.json",
+          "framesDir": "fixtures/buddha-spin/frames",
+          "expectedSequence": "ada1903c4c306a5edf63aa1e1fe1d83aec2c29a9f6458141bf92714dd9e4a258"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "Reference frame",
+      "description": "128x128 deterministic 2D scene: clear, solid and alpha rects, tinted gem sprite.",
+      "expected": "0x09bf7db223e17525",
+      "width": 128,
+      "height": 128,
+      "hash": "fnv1a64"
+    },
+    {
+      "id": "checkers",
+      "label": "Checkers parity",
+      "description": "1280x720 instanced board and procedural sprite; exact fixture hashes.",
+      "expected": [
+        "6c76c346c5d4cd8d096b0f9bbc1ea565673764351b2c8f01c67b570f7f1ebe85",
+        "3836c92916ea3033f7de6bc6a5d0143a9f2440dc42961fedb291e30a16dd8f31",
+        "0ae34bf74b49ec117c6b40c698e6dc686889c3e3ab17516b92001d60950667a3"
+      ],
+      "width": 1280,
+      "height": 720,
+      "hash": "sha256"
+    },
+    {
+      "id": "profile-v01",
+      "label": "Profile v0.1",
+      "description": "Fixed v0.1 profile workloads: indexed/primitive graphics, extended GLSL, and deterministic wasm CPU compute.",
+      "kind": "profile",
+      "hash": "sha256",
+      "workloads": [
+        {
+          "id": "graphics",
+          "label": "Graphics",
+          "width": 320,
+          "height": 320,
+          "expected": "d0ced4cbe71be9ac94c0a04e8257a2eb817bd00528d450c0584e5dde7e0035f7"
+        },
+        {
+          "id": "glsl",
+          "label": "GLSL",
+          "width": 256,
+          "height": 256,
+          "expected": "f41d259598496738f4352b8aafab1108b98dc2e1056fd66791138a4402a50d01"
+        },
+        {
+          "id": "compute-sobel",
+          "label": "Compute · Sobel",
+          "width": 128,
+          "height": 128,
+          "expected": "7729ac9181f8987d3f298cc1ea67987f30927eb48fee9e09f597b6007ca259be"
+        },
+        {
+          "id": "compute-tilediff",
+          "label": "Compute · TileDiff",
+          "width": 128,
+          "height": 128,
+          "expected": "eba3927f651b0fee61f19a013d88194488680692208b990309482ca486b84729"
+        }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "label": "Snapshot & resume",
+      "description": "Begin a Checkers session, store at tick 20, resume both a forward run and the restored snapshot at tick 40, and compare both continuations.",
+      "kind": "snapshot",
+      "expected": "0ae34bf74b49ec117c6b40c698e6dc686889c3e3ab17516b92001d60950667a3",
+      "width": 1280,
+      "height": 720,
+      "hash": "sha256"
+    }
+  ],
+  "provenance": {
+    "repos": {
+      "gpu": "https://github.com/jpeckenpaugh/ldlt-gpu",
+      "npu": "https://github.com/jpeckenpaugh/lodolite-livive-net",
+      "appliance": "https://github.com/jpeckenpaugh/arm-rs-livive-net"
+    }
+  }
+}
