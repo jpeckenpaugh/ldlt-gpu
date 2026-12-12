@@ -184,7 +184,7 @@ jobs:
           )
           known_capabilities = [
               "reference", "checkers", "gemSpin", "modelSpin",
-              "compute", "glsl", "snapshot",
+              "compute", "glsl", "profile", "snapshot",
           ]
           handler_exports = {
               "reference": ["gpu_run_reference"],
@@ -193,6 +193,7 @@ jobs:
               "modelSpin": ["gpu_run_spin", "gpu_spin_models", "gpu_spin_frames"],
               "compute": None,
               "glsl": None,
+              "profile": ["gpu_profile_workloads", "gpu_run_profile"],
               "snapshot": [
                   "gpu_checkers_session_begin", "gpu_checkers_session_step",
                   "gpu_snapshot_store", "gpu_snapshot_restore",
@@ -210,6 +211,8 @@ jobs:
                   return "gemSpin"
               if test_id == "model-spin" or test.get("kind") == "spin":
                   return "modelSpin"
+              if test_id == "profile-v01" or test.get("kind") == "profile":
+                  return "profile"
               if test_id == "snapshot" or test.get("kind") == "snapshot":
                   return "snapshot"
               return None
