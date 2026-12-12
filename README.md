@@ -16,6 +16,7 @@ and compare.
 - **Quickstart (4-page PDF):** [`web/quickstart.pdf`](web/quickstart.pdf)
 - **3D model-spin record:** [`docs/MODEL_SPIN.md`](docs/MODEL_SPIN.md)
 - **Publication contract:** [`PUBLISHING.md`](PUBLISHING.md)
+- **crates.io:** [`ldlt-gpu-protocol`](https://crates.io/crates/ldlt-gpu-protocol) · [`ldlt-gles`](https://crates.io/crates/ldlt-gles) · [`ldlt-gpu-device`](https://crates.io/crates/ldlt-gpu-device)
 
 ## Workspace layout
 

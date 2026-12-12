@@ -1,18 +1,15 @@
 # GPU publication contract
 
-Status: active publication contract for the public `ldlt-gpu` monorepo.
-Repository pushes are complete; crates.io upload remains gated on an explicit
-release-owner decision.
+Status: **published 2026-12-12**. The `ldlt-gpu` monorepo is the canonical
+source of truth for the app and reusable crates.
 
 ## Policy
 
 - The `ldlt-gpu` monorepo is the canonical source of truth for the app and the
   reusable crates. The temporary `ldlt-gpu-protocol`, `ldlt-gles`, and
   `ldlt-gpu-device` repos are archived.
-- No crates.io publication has happened. Every package gate uses
-  `cargo publish --dry-run` or a local-registry dry-run.
-- Actual crates.io upload, release tags, and GitHub releases require explicit
-  release-owner approval.
+- The three reusable crates are published at `0.1.0`.
+- Release tags and GitHub releases describe this monorepo release.
 - Preserve deterministic behavior and the pinned native GPU frame hash
   `0x09bf7db223e17525`.
 
@@ -64,31 +61,20 @@ cargo package -p ldlt-gles
 cargo test -p ldlt-gpu-device
 ```
 
-## Pre-publication dependency note
-
-`ldlt-gpu-device` depends on `ldlt-gpu-protocol` and `ldlt-gles`, neither of
-which is on crates.io. A plain `cargo package`/`cargo publish --dry-run` for
-the device therefore cannot resolve them yet.
-
-`crates/ldlt-gpu-device/Makefile` documents the verified local-registry
-bootstrap. Package the two dependencies, place the `.crate` files and index
-entries in a local registry, then run the device `package`/`dry-run` targets
-with source replacement. The registry is intentionally not committed. Once both
-dependencies are public, the path dependencies still work locally and the
-registry bootstrap can be removed.
-
-## Current dry-run evidence
+## Published crates
 
 ```text
-ldlt-gpu-protocol 0.1.0  cargo publish --dry-run  PASS  (upload aborted)
-ldlt-gles         0.1.0  cargo publish --dry-run  PASS  (upload aborted)
-ldlt-gpu-device   0.1.0  local-registry dry-run   PASS  (upload aborted)
+ldlt-gpu-protocol 0.1.0  https://crates.io/crates/ldlt-gpu-protocol
+ldlt-gles         0.1.0  https://crates.io/crates/ldlt-gles
+ldlt-gpu-device   0.1.0  https://crates.io/crates/ldlt-gpu-device
 ```
+
+`ldlt-gpu-device` is published after its two dependencies. The local-registry
+bootstrap in `crates/ldlt-gpu-device/Makefile` remains useful for offline
+development but is no longer required for normal package verification.
 
 ## Deferred
 
-- actual crates.io publication
-- release tags and GitHub releases
 - GitHub Pages/custom-domain deployment (not part of this repository)
 - B28d browser appliance
 - compute/GLSL panel cards beyond the fixed Profile v0.1 exposure
